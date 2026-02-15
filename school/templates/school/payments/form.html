@@ -1,0 +1,64 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}{{ action }} un paiement{% endblock %}
+{% block page_title %}{{ action }} un Paiement{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fas fa-cash-register"></i> {{ action }} un Paiement</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Élève *</strong></label>
+                    {{ form.student }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Type de frais *</strong></label>
+                    {{ form.fee_type }}
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label"><strong>Montant (FCFA) *</strong></label>
+                    {{ form.amount }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label"><strong>Méthode de paiement *</strong></label>
+                    {{ form.payment_method }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label"><strong>Statut *</strong></label>
+                    {{ form.status }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label"><strong>Remarques</strong></label>
+                {{ form.remarks }}
+            </div>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> 
+                Un numéro de référence unique sera généré automatiquement lors de l'enregistrement.
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'school:payment_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

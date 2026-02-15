@@ -1,0 +1,86 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Liste des Présences{% endblock %}
+{% block page_title %}Gestion des Présences{% endblock %}
+{% block page_subtitle %}Suivi des présences et absences{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Présences</h5>
+        <a href="{% url 'school:attendance_bulk' %}" class="btn btn-warning">
+            <i class="fas fa-users"></i> Prendre présences (Classe)
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Filtres -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-4">
+                <input type="date" name="date" class="form-control" value="{{ selected_date }}" 
+                       placeholder="Date">
+            </div>
+            <div class="col-md-6">
+                <select name="classe" class="form-control">
+                    <option value="">Toutes les classes</option>
+                    {% for classe in classes %}
+                    <option value="{{ classe.id }}" {% if selected_classe == classe.id|stringformat:'s' %}selected{% endif %}>
+                        {{ classe.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Élève</th>
+                        <th>Classe</th>
+                        <th>Statut</th>
+                        <th>Remarques</th>
+                        <th>Enregistré par</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attendance in attendances %}
+                    <tr>
+                        <td>{{ attendance.date|date:"d/m/Y" }}</td>
+                        <td>
+                            <a href="{% url 'school:student_detail' attendance.student.pk %}">
+                                {{ attendance.student.get_full_name }}
+                            </a>
+                        </td>
+                        <td>{{ attendance.student.classe|default:"-" }}</td>
+                        <td>
+                            {% if attendance.status == 'present' %}
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Présent</span>
+                            {% elif attendance.status == 'absent' %}
+                                <span class="badge bg-danger"><i class="fas fa-times"></i> Absent</span>
+                            {% elif attendance.status == 'late' %}
+                                <span class="badge bg-warning text-dark"><i class="fas fa-clock"></i> Retard</span>
+                            {% else %}
+                                <span class="badge bg-info"><i class="fas fa-info-circle"></i> Excusé</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ attendance.remarks|default:"-" }}</td>
+                        <td>{{ attendance.recorded_by.get_full_name|default:"-" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucune présence enregistrée</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

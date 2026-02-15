@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - Don {{ donation.amount }} FCFA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #0d7377;
+            --accent-gold: #d4af37;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .payment-container {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .payment-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .card-header-payment {
+            background: linear-gradient(135deg, #d4af37, #e6c15b);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .amount-display {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        .payment-instructions {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+        }
+        
+        .payment-method-box {
+            background: white;
+            border: 2px solid var(--primary-teal);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-confirm {
+            background: linear-gradient(135deg, #28a745, #66bb6a);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+        
+        .btn-confirm:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-card">
+            <div class="card-header-payment">
+                <h1><i class="fas fa-wallet"></i> Paiement</h1>
+                <div class="amount-display">{{ donation.amount|floatformat:0 }} FCFA</div>
+                <p>{{ donation.get_donation_type_display }}</p>
+            </div>
+            
+            <div class="p-4">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Merci {{ donation.donor_name }} !</strong> Voici les instructions pour finaliser votre don.
+                </div>
+                
+                <div class="payment-method-box">
+                    <h5><i class="fas fa-mobile-alt"></i> {{ donation.get_payment_method_display }}</h5>
+                    <hr>
+                    
+                    {% if donation.payment_method == 'wave' %}
+                        <p><strong>Instructions Wave :</strong></p>
+                        <ol>
+                            <li>Ouvrez l'application Wave sur votre téléphone</li>
+                            <li>Sélectionnez "Envoyer de l'argent"</li>
+                            <li>Envoyez <strong>{{ donation.amount|floatformat:0 }} FCFA</strong> au numéro :<br>
+                                <h4 style="color: var(--primary-teal);">+221 77 871 43 43</h4>
+                            </li>
+                            <li>Notez le <strong>numéro de transaction</strong></li>
+                            <li>Entrez ce numéro ci-dessous pour confirmer</li>
+                        </ol>
+                    
+                    {% elif donation.payment_method == 'orange_money' %}
+                        <p><strong>Instructions Orange Money :</strong></p>
+                        <ol>
+                            <li>Composez <strong>#144#</strong></li>
+                            <li>Sélectionnez "Transfert d'argent"</li>
+                            <li>Envoyez <strong>{{ donation.amount|floatformat:0 }} FCFA</strong> au :<br>
+                                <h4 style="color: var(--primary-teal);">+221 77 871 43 43</h4>
+                            </li>
+                            <li>Confirmez avec votre code secret</li>
+                            <li>Notez le numéro de transaction</li>
+                        </ol>
+                    
+                    {% elif donation.payment_method == 'free_money' %}
+                        <p><strong>Instructions Free Money :</strong></p>
+                        <ol>
+                            <li>Composez <strong>#122#</strong></li>
+                            <li>Sélectionnez "Transfert"</li>
+                            <li>Envoyez à : <h4 style="color: var(--primary-teal);">+221 76 544 16 16</h4></li>
+                            <li>Montant : <strong>{{ donation.amount|floatformat:0 }} FCFA</strong></li>
+                        </ol>
+                    
+                    {% elif donation.payment_method == 'bank_transfer' %}
+                        <p><strong>Coordonnées bancaires :</strong></p>
+                        <ul>
+                            <li><strong>Banque :</strong> BNDE</li>
+                            <li><strong>IBAN :</strong> SN 16 90220 0100 1006 9445 0117</li>
+                            <li><strong>Titulaire :</strong> Complexe Oumm Souleymane</li>
+                            <li><strong>Montant :</strong> {{ donation.amount|floatformat:0 }} FCFA</li>
+                        </ul>
+                    
+                    {% elif donation.payment_method == 'cash' %}
+                        <p><strong>Paiement en espèces :</strong></p>
+                        <p>Rendez-vous au Centre Oumm Souleymane avec le montant de <strong>{{ donation.amount|floatformat:0 }} FCFA</strong>.</p>
+                        <p><strong>Adresse :</strong> Saara Diamaguene - Kaolack</p>
+                        <p><strong>Horaires :</strong> Tous les jours: 8h-21h</p>
+                    {% endif %}
+                </div>
+                
+                <form method="post" action="{% url 'website:donation_confirm' donation.pk %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Numéro de transaction (si applicable)</strong></label>
+                        <input type="text" name="transaction_id" class="form-control" placeholder="Ex: TRX123456789">
+                    </div>
+                    
+                    <button type="submit" class="btn-confirm">
+                        <i class="fas fa-check-circle"></i> Confirmer le Paiement
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

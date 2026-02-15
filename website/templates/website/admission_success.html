@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande Soumise - École Oumm Souleymane</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .success-container {
+            max-width: 700px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .success-card {
+            background: white;
+            padding: 4rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 1s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .success-card h1 {
+            color: #0d7377;
+            margin-bottom: 1rem;
+        }
+        
+        .success-card p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .next-steps {
+            background: #f0f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .next-steps h3 {
+            color: #0d7377;
+            margin-bottom: 1rem;
+        }
+        
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .next-steps li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .next-steps li:last-child {
+            border-bottom: none;
+        }
+        
+        .next-steps li::before {
+            content: '✓';
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+        
+        .btn-home {
+            display: inline-block;
+            background: linear-gradient(135deg, #0d7377, #14b8a6);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .btn-home:hover {
+            transform: translateY(-3px);
+        }
+        
+        .contact-info {
+            background: #fff9e6;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border-left: 4px solid #d4af37;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-card">
+            <div class="success-icon">✅</div>
+            <h1>Demande Soumise avec Succès !</h1>
+            <p>
+                Merci pour votre demande d'admission à l'École Oumm Souleymane. 
+                Votre dossier a bien été enregistré et sera examiné par notre équipe.
+            </p>
+
+            <div class="next-steps">
+                <h3>📋 Prochaines Étapes :</h3>
+                <ul>
+                    <li><strong>Examen du dossier</strong> - Notre équipe va examiner votre demande dans les 48 heures</li>
+                    <li><strong>Appel téléphonique</strong> - Nous vous contacterons au numéro fourni pour confirmer les informations</li>
+                    <li><strong>Rendez-vous</strong> - Un rendez-vous sera fixé pour rencontrer l'élève et les parents</li>
+                    <li><strong>Test de niveau</strong> - Un test d'évaluation peut être programmé selon la classe</li>
+                    <li><strong>Décision finale</strong> - Vous recevrez notre décision sous 5 jours ouvrables</li>
+                </ul>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>📞 Besoin d'aide ?</strong></p>
+                <p>
+                    Contactez-nous au : <strong>+221 XX XXX XX XX</strong><br>
+                    Email : <strong>admission@oummsouleymane.sn</strong>
+                </p>
+            </div>
+
+            <a href="{% url 'website:index' %}" class="btn-home">
+                🏠 Retour à l'Accueil
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}Liste des Orphelins{% endblock %}
+{% block page_title %}Gestion des Orphelins{% endblock %}
+{% block page_subtitle %}{{ orphans.count }} orphelin(s){% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="fas fa-child"></i> Orphelins</h5>
+            <a href="{% url 'orphanage:orphan_add' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Nouvel Orphelin
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <!-- Filtres -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-4">
+                <input type="text" name="search" class="form-control" placeholder="Rechercher par nom..." value="{{ search }}">
+            </div>
+            <div class="col-md-3">
+                <select name="status" class="form-control">
+                    <option value="">Tous les statuts</option>
+                    <option value="active" {% if selected_status == 'active' %}selected{% endif %}>Actif</option>
+                    <option value="graduated" {% if selected_status == 'graduated' %}selected{% endif %}>Sorti</option>
+                    <option value="transferred" {% if selected_status == 'transferred' %}selected{% endif %}>Transféré</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="sponsored" class="form-control">
+                    <option value="">Parrainage (tous)</option>
+                    <option value="yes" {% if selected_sponsored == 'yes' %}selected{% endif %}>Parrainés</option>
+                    <option value="no" {% if selected_sponsored == 'no' %}selected{% endif %}>Non parrainés</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Nom complet</th>
+                        <th>Âge</th>
+                        <th>Genre</th>
+                        <th>Type</th>
+                        <th>Parrainé</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for orphan in orphans %}
+                    <tr>
+                        <td>
+                            {% if orphan.photo %}
+                                <img src="{{ orphan.photo.url }}" class="orphan-photo" alt="{{ orphan.get_full_name }}">
+                            {% else %}
+                                <div class="orphan-photo" style="background: var(--light-pink); display: flex; align-items: center; justify-content: center;">
+                                    {% if orphan.gender == 'M' %}👦{% else %}👧{% endif %}
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ orphan.get_full_name }}</strong></td>
+                        <td>{{ orphan.age }} ans</td>
+                        <td>{{ orphan.get_gender_display }}</td>
+                        <td><small>{{ orphan.get_orphan_type_display }}</small></td>
+                        <td>
+                            {% if orphan.is_sponsored %}
+                                <span class="badge bg-success">Oui</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Non</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if orphan.status == 'active' %}
+                                <span class="badge bg-success">Actif</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ orphan.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="table-actions">
+                            <a href="{% url 'orphanage:orphan_detail' orphan.pk %}" class="btn btn-sm btn-info" title="Voir">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="{% url 'orphanage:orphan_edit' orphan.pk %}" class="btn btn-sm btn-primary" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'orphanage:orphan_delete' orphan.pk %}" class="btn btn-sm btn-danger" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">
+                            Aucun orphelin trouvé. 
+                            <a href="{% url 'orphanage:orphan_add' %}">Ajoutez le premier orphelin</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

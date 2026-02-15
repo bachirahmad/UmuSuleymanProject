@@ -1,0 +1,100 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}{{ action }} un sermon{% endblock %}
+{% block page_title %}{{ action }} un Sermon{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fas fa-microphone"></i> {{ action }} un Sermon</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Titre *</strong></label>
+                        {{ form.title }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><strong>Type *</strong></label>
+                            {{ form.type }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><strong>Imam *</strong></label>
+                            {{ form.imam }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label"><strong>Catégorie</strong></label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label"><strong>Date *</strong></label>
+                            {{ form.sermon_date }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label"><strong>Durée</strong></label>
+                            {{ form.duration }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Description</strong></label>
+                        {{ form.description }}
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Miniature</strong></label>
+                        {{ form.thumbnail }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            {{ form.is_published }}
+                            <label class="form-check-label">Publier</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <h5 class="mb-3">Fichiers Média</h5>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label"><strong>Audio (MP3)</strong></label>
+                    {{ form.audio_file }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label"><strong>Vidéo (MP4)</strong></label>
+                    {{ form.video_file }}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label"><strong>Lien YouTube</strong></label>
+                    {{ form.youtube_url }}
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'cms:sermon_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

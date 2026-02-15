@@ -1,0 +1,94 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Liste des Examens{% endblock %}
+{% block page_title %}Gestion des Examens{% endblock %}
+{% block page_subtitle %}Devoirs, compositions et évaluations{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-file-alt"></i> Examens</h5>
+        <a href="{% url 'school:exam_add' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Nouvel examen
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Filtres -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-5">
+                <select name="classe" class="form-control">
+                    <option value="">Toutes les classes</option>
+                    {% for classe in classes %}
+                    <option value="{{ classe.id }}" {% if selected_classe == classe.id|stringformat:'s' %}selected{% endif %}>
+                        {{ classe.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <select name="subject" class="form-control">
+                    <option value="">Toutes les matières</option>
+                    {% for subject in subjects %}
+                    <option value="{{ subject.id }}" {% if selected_subject == subject.id|stringformat:'s' %}selected{% endif %}>
+                        {{ subject.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Type</th>
+                        <th>Matière</th>
+                        <th>Classe</th>
+                        <th>Date</th>
+                        <th>Note max</th>
+                        <th>Coefficient</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exam in exams %}
+                    <tr>
+                        <td><strong>{{ exam.name }}</strong></td>
+                        <td>
+                            <span class="badge bg-secondary">{{ exam.get_exam_type_display }}</span>
+                        </td>
+                        <td>{{ exam.subject.name }}</td>
+                        <td>{{ exam.classe.name }}</td>
+                        <td>{{ exam.date|date:"d/m/Y" }}</td>
+                        <td><strong>{{ exam.total_marks }}</strong></td>
+                        <td>{{ exam.coefficient }}</td>
+                        <td class="table-actions">
+                            <a href="{% url 'school:exam_edit' exam.pk %}" class="btn btn-sm btn-primary" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'school:exam_delete' exam.pk %}" class="btn btn-sm btn-danger" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">
+                            Aucun examen créé. 
+                            <a href="{% url 'school:exam_add' %}">Créez votre premier examen</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

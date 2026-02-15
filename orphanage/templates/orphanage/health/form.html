@@ -1,0 +1,117 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}Ajouter Dossier Médical{% endblock %}
+{% block page_title %}Ajouter un Dossier Médical{% endblock %}
+{% block page_subtitle %}{{ orphan.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+        <h5 class="mb-0"><i class="fas fa-heartbeat"></i> Nouveau Dossier Médical</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info mb-4">
+            <i class="fas fa-child"></i>
+            <strong>Orphelin :</strong> {{ orphan.get_full_name }} ({{ orphan.age }} ans)
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Section 1: Informations de base -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-calendar-alt"></i> Informations de base</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Type de visite *</strong></label>
+                        {{ form.record_type }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Date *</strong></label>
+                        {{ form.date }}
+                    </div>
+                </div>
+                {{ form.orphan }}
+            </div>
+            
+            <!-- Section 2: Diagnostic & Traitement -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-stethoscope"></i> Diagnostic & Traitement</h5>
+                <hr>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Diagnostic/Description *</strong></label>
+                    {{ form.diagnosis }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Traitement</strong></label>
+                    {{ form.treatment }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Médicaments prescrits</strong></label>
+                    {{ form.prescribed_medications }}
+                </div>
+            </div>
+            
+            <!-- Section 3: Médecin & Hôpital -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-user-md"></i> Médecin & Hôpital</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Nom du médecin</strong></label>
+                        {{ form.doctor_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Hôpital/Centre de santé</strong></label>
+                        {{ form.hospital }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4: Coût -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-money-bill-wave"></i> Coût</h5>
+                <hr>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Coût (FCFA)</strong></label>
+                    {{ form.cost }}
+                </div>
+            </div>
+            
+            <!-- Section 5: Suivi -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-calendar-check"></i> Suivi</h5>
+                <hr>
+                <div class="mb-3">
+                    <div class="form-check">
+                        {{ form.follow_up_required }}
+                        <label class="form-check-label"><strong>Suivi requis</strong></label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Date de suivi</strong></label>
+                    {{ form.follow_up_date }}
+                </div>
+            </div>
+            
+            <!-- Section 6: Remarques -->
+            <div class="mb-4">
+                <label class="form-label"><strong>Remarques</strong></label>
+                {{ form.notes }}
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'orphanage:orphan_detail' orphan.pk %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

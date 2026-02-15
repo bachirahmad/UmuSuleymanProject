@@ -1,0 +1,32 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}Supprimer Fichier{% endblock %}
+{% block page_title %}Supprimer un Fichier Média{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Confirmation de suppression</h5>
+    </div>
+    <div class="card-body">
+        <p class="lead">Êtes-vous sûr de vouloir supprimer ce fichier ?</p>
+        
+        <div class="alert alert-warning">
+            <strong>{{ media_file.title }}</strong><br>
+            <small>Type : {{ media_file.get_file_type_display }} - Taille : {{ media_file.get_file_size_display }}</small>
+        </div>
+        
+        <p class="text-danger"><strong>Cette action est irréversible ! Le fichier sera définitivement supprimé du serveur.</strong></p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <a href="{% url 'cms:media_library' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Annuler
+            </a>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Supprimer définitivement
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

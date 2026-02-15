@@ -1,0 +1,52 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}{{ action }} une note{% endblock %}
+{% block page_title %}{{ action }} une Note{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fas fa-pen"></i> {{ action }} une Note</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Élève *</strong></label>
+                    {{ form.student }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Examen *</strong></label>
+                    {{ form.exam }}
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label class="form-label"><strong>Note obtenue *</strong></label>
+                    {{ form.marks }}
+                    <small class="text-muted">Saisir la note obtenue par l'élève</small>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label"><strong>Observations</strong></label>
+                {{ form.remarks }}
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'school:grade_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

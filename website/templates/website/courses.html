@@ -1,0 +1,431 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Islamiques - Centre Oumm Souleymane</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #f8f6f1;
+            color: #333;
+        }
+
+        /* Header */
+        .navbar {
+            background: linear-gradient(135deg, #032c30, #0d7377);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+        }
+
+        .nav-brand h1 {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 0.9rem;
+            color: #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #d4af37;
+        }
+
+        /* Page Content */
+        .courses-page {
+            padding: 4rem 2rem;
+            min-height: 80vh;
+        }
+
+        .courses-page .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #28a745;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .courses-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .courses-header h1 {
+            font-size: 2.5rem;
+            color: #032c30;
+            margin-bottom: 1rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #28a745;
+            color: #28a745;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #28a745;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .course-thumbnail {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .course-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-icon {
+            position: absolute;
+            font-size: 3rem;
+            color: white;
+            background: rgba(0,0,0,0.6);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-type {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: #d4af37;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-level {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: #17a2b8;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            color: #032c30;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .course-teacher,
+        .course-duration {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn-play {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-play:hover {
+            background: #1e7e34;
+        }
+
+        .btn-download {
+            background: #d4af37;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #032c30;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+                    <div>
+                        <h1>Centre Oumm Souleymane</h1>
+                        <p class="arabic-text">مركز أم سليمان</p>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'website:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'website:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <section class="courses-page">
+        <div class="container">
+            <a href="{% url 'website:index' %}" class="back-link">← Retour</a>
+            
+            <div class="courses-header">
+                <h1>📖 Tous les Cours Islamiques</h1>
+                <p>Approfondissez vos connaissances religieuses</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <a href="{% url 'website:courses' %}" class="filter-btn {% if not course_type %}active{% endif %}">Tous</a>
+                <a href="?type=tafsir" class="filter-btn {% if course_type == 'tafsir' %}active{% endif %}">Tafsir</a>
+                <a href="?type=hadith" class="filter-btn {% if course_type == 'hadith' %}active{% endif %}">Hadith</a>
+                <a href="?type=fiqh" class="filter-btn {% if course_type == 'fiqh' %}active{% endif %}">Fiqh</a>
+                <a href="?type=aqidah" class="filter-btn {% if course_type == 'aqidah' %}active{% endif %}">Aqidah</a>
+                <a href="?type=seerah" class="filter-btn {% if course_type == 'seerah' %}active{% endif %}">Seerah</a>
+                <a href="?type=arabic" class="filter-btn {% if course_type == 'arabic' %}active{% endif %}">Arabe</a>
+                <a href="?type=tajweed" class="filter-btn {% if course_type == 'tajweed' %}active{% endif %}">Tajweed</a>
+            </div>
+
+            <!-- Courses Grid -->
+            {% if courses %}
+            <div class="courses-grid">
+                {% for course in courses %}
+                <div class="course-card">
+                    <div class="course-thumbnail">
+                        {% if course.thumbnail %}
+                        <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                        {% endif %}
+                        <span class="play-icon">▶</span>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-type">{{ course.get_type_display }}</span>
+                        <span class="course-level">{{ course.get_level_display }}</span>
+                        <h3 class="course-title">{{ course.title }}</h3>
+                        <p class="course-teacher">👤 {{ course.teacher }}</p>
+                        {% if course.duration %}
+                        <p class="course-duration">⏱️ {{ course.duration }}</p>
+                        {% endif %}
+                        <div class="course-actions">
+                            {% if course.video_file %}
+                            <button class="btn-action btn-play" onclick="playVideo('{{ course.video_file.url }}', '{{ course.title }}')">▶ Regarder</button>
+                            {% elif course.audio_file %}
+                            <button class="btn-action btn-play" onclick="playAudio('{{ course.audio_file.url }}', '{{ course.title }}')">▶ Écouter</button>
+                            {% endif %}
+                            {% if course.pdf_file %}
+                            <a href="{{ course.pdf_file.url }}" download class="btn-action btn-download">⬇ PDF</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="text-align:center; color:#666; font-size:1.2rem;">Aucun cours disponible</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Centre Oumm Souleymane</h3>
+                    <p>Un lieu d'apprentissage et de spiritualité</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 Kaolack, Sénégal</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Centre Oumm Souleymane</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function playAudio(url, title) {
+        const modal = document.createElement('div');
+        modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:9999;';
+        const player = document.createElement('div');
+        player.style.cssText = 'background:white;padding:2rem;border-radius:15px;max-width:500px;width:90%;';
+        player.innerHTML = `<h3 style="margin-bottom:1rem;">📖 ${title}</h3><audio controls autoplay style="width:100%;margin-bottom:1rem;"><source src="${url}" type="audio/mpeg"></audio><button onclick="this.closest('div[style*=fixed]').remove()" style="background:#28a745;color:white;border:none;padding:0.8rem;border-radius:8px;cursor:pointer;width:100%;">Fermer</button>`;
+        modal.appendChild(player);
+        document.body.appendChild(modal);
+        modal.addEventListener('click', e => { if(e.target === modal) modal.remove(); });
+    }
+
+    function playVideo(url, title) {
+        const modal = document.createElement('div');
+        modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem;';
+        const player = document.createElement('div');
+        player.style.cssText = 'background:white;padding:2rem;border-radius:15px;max-width:800px;width:100%;';
+        player.innerHTML = `<h3 style="margin-bottom:1rem;">📖 ${title}</h3><video controls autoplay style="width:100%;margin-bottom:1rem;border-radius:8px;"><source src="${url}" type="video/mp4"></video><button onclick="this.closest('div[style*=fixed]').remove()" style="background:#28a745;color:white;border:none;padding:0.8rem;border-radius:8px;cursor:pointer;width:100%;">Fermer</button>`;
+        modal.appendChild(player);
+        document.body.appendChild(modal);
+        modal.addEventListener('click', e => { if(e.target === modal) modal.remove(); });
+    }
+    </script>
+</body>
+</html>

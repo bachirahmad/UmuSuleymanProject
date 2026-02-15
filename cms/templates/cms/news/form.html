@@ -1,0 +1,99 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}{{ action }} une actualité{% endblock %}
+{% block page_title %}{{ action }} une Actualité{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fas fa-newspaper"></i> {{ action }} une Actualité</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+             {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <h5>Erreurs dans le formulaire :</h5>
+                        <ul>
+                            {% for field, errors in form.errors.items %}
+                                <li><strong>{{ field }}:</strong> {{ errors|striptags }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Titre de l'article *</strong></label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="text-danger">{{ form.title.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><strong>Catégorie</strong></label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><strong>Statut *</strong></label>
+                            {{ form.status }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Extrait (300 caractères max) *</strong></label>
+                        {{ form.excerpt }}
+                        <small class="text-muted">Court résumé qui apparaîtra dans la liste des articles</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Contenu de l'article *</strong></label>
+                        {{ form.content }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><strong>Tags</strong></label>
+                            {{ form.tags }}
+                            <small class="text-muted">Séparez par des virgules</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label"><strong>Date de publication</strong></label>
+                            {{ form.published_at }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Meta Description (SEO - 160 caractères max)</strong></label>
+                        {{ form.meta_description }}
+                        <small class="text-muted">Description pour les moteurs de recherche</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Image principale</strong></label>
+                        {{ form.featured_image }}
+                        {% if article and article.featured_image %}
+                            <img src="{{ article.featured_image.url }}" class="img-thumbnail mt-2" style="max-width: 100%;">
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'cms:news_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

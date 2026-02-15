@@ -1,0 +1,69 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}Catégories{% endblock %}
+{% block page_title %}Gestion des Catégories{% endblock %}
+{% block page_subtitle %}Liste de toutes les catégories{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-tags"></i> Catégories</h5>
+        <a href="{% url 'cms:category_add' %}" class="btn btn-warning">
+            <i class="fas fa-plus"></i> Nouvelle catégorie
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Statut</th>
+                        <th>Date de création</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td><strong>{{ category.name }}</strong></td>
+                        <td>
+                            {% if category.type == 'news' %}
+                                <span class="badge bg-danger">Actualité</span>
+                            {% elif category.type == 'sermon' %}
+                                <span class="badge bg-primary">Sermon</span>
+                            {% elif category.type == 'course' %}
+                                <span class="badge bg-success">Cours</span>
+                            {% else %}
+                                <span class="badge bg-warning">Média</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ category.description|truncatewords:10 }}</td>
+                        <td>
+                            <span class="badge bg-{{ category.is_active|yesno:'success,secondary' }}">
+                                {{ category.is_active|yesno:"Actif,Inactif" }}
+                            </span>
+                        </td>
+                        <td>{{ category.created_at|date:"d/m/Y" }}</td>
+                        <td class="table-actions">
+                            <a href="{% url 'cms:category_edit' category.pk %}" class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'cms:category_delete' category.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucune catégorie</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

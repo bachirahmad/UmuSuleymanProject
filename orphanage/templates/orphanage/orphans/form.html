@@ -1,0 +1,180 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}{{ action }} un Orphelin{% endblock %}
+{% block page_title %}{{ action }} un Orphelin{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+        <h5 class="mb-0"><i class="fas fa-child"></i> {{ action }} un Orphelin</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Section 1: Informations personnelles -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-user"></i> Informations Personnelles</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Prénom *</strong></label>
+                        {{ form.first_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Nom *</strong></label>
+                        {{ form.last_name }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Photo</strong></label>
+                        {{ form.photo }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Genre *</strong></label>
+                        {{ form.gender }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Date de naissance *</strong></label>
+                        {{ form.date_of_birth }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Lieu de naissance *</strong></label>
+                    {{ form.place_of_birth }}
+                </div>
+            </div>
+            
+            <!-- Section 2: Situation familiale -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-home"></i> Situation Familiale</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Type d'orphelin *</strong></label>
+                        {{ form.orphan_type }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Date d'admission *</strong></label>
+                        {{ form.admission_date }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Histoire d'admission</strong></label>
+                    {{ form.admission_story }}
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Nom du tuteur</strong></label>
+                        {{ form.guardian_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Lien de parenté</strong></label>
+                        {{ form.guardian_relationship }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Téléphone du tuteur</strong></label>
+                        {{ form.guardian_phone }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Adresse du tuteur</strong></label>
+                        {{ form.guardian_address }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Santé -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-heartbeat"></i> Santé</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>État de santé général</strong></label>
+                        {{ form.health_status }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Groupe sanguin</strong></label>
+                        {{ form.blood_type }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Maladies chroniques</strong></label>
+                        {{ form.chronic_diseases }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Allergies</strong></label>
+                        {{ form.allergies }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4: Éducation -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-graduation-cap"></i> Éducation</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>École actuelle</strong></label>
+                        {{ form.current_school }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Classe actuelle</strong></label>
+                        {{ form.current_class }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Niveau scolaire</strong></label>
+                        {{ form.education_level }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 5: Parrainage -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-hand-holding-heart"></i> Parrainage</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="form-check">
+                            {{ form.is_sponsored }}
+                            <label class="form-check-label"><strong>Est parrainé</strong></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Coût mensuel (FCFA)</strong></label>
+                        {{ form.monthly_cost }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 6: Statut -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-info-circle"></i> Statut & Remarques</h5>
+                <hr>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Statut</strong></label>
+                    {{ form.status }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Remarques</strong></label>
+                    {{ form.notes }}
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'orphanage:orphan_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

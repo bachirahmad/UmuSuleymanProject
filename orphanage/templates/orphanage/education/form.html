@@ -1,0 +1,132 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}Ajouter Dossier Scolaire{% endblock %}
+{% block page_title %}Ajouter un Dossier Scolaire{% endblock %}
+{% block page_subtitle %}{{ orphan.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+        <h5 class="mb-0"><i class="fas fa-graduation-cap"></i> Nouveau Dossier Scolaire</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info mb-4">
+            <i class="fas fa-child"></i>
+            <strong>Orphelin :</strong> {{ orphan.get_full_name }} ({{ orphan.age }} ans)
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Section 1: École & Année -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-school"></i> École & Année Scolaire</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Année scolaire *</strong></label>
+                        {{ form.school_year }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Classe *</strong></label>
+                        {{ form.class_name }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Nom de l'école *</strong></label>
+                    {{ form.school_name }}
+                </div>
+                {{ form.orphan }}
+            </div>
+            
+            <!-- Section 2: Résultats -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-chart-line"></i> Résultats Scolaires</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label"><strong>Moyenne 1er trimestre</strong></label>
+                        {{ form.first_term_average }}
+                        <small class="text-muted">/ 20</small>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label"><strong>Moyenne 2ème trimestre</strong></label>
+                        {{ form.second_term_average }}
+                        <small class="text-muted">/ 20</small>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label"><strong>Moyenne 3ème trimestre</strong></label>
+                        {{ form.third_term_average }}
+                        <small class="text-muted">/ 20</small>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label"><strong>Moyenne annuelle</strong></label>
+                        {{ form.final_average }}
+                        <small class="text-muted">/ 20</small>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="form-check">
+                            {{ form.passed }}
+                            <label class="form-check-label"><strong>A réussi l'année</strong></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Rang dans la classe</strong></label>
+                        {{ form.rank }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Comportement -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-smile"></i> Comportement</h5>
+                <hr>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Comportement général</strong></label>
+                    {{ form.behavior }}
+                    <small class="text-muted">Très bien, Bien, Passable, etc.</small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Observations du professeur</strong></label>
+                    {{ form.teacher_comments }}
+                </div>
+            </div>
+            
+            <!-- Section 4: Coûts -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-money-bill-wave"></i> Frais Scolaires</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Frais de scolarité (FCFA)</strong></label>
+                        {{ form.tuition_cost }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Fournitures scolaires (FCFA)</strong></label>
+                        {{ form.supplies_cost }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 5: Remarques -->
+            <div class="mb-4">
+                <label class="form-label"><strong>Remarques</strong></label>
+                {{ form.notes }}
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'orphanage:orphan_detail' orphan.pk %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

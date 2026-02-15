@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merci pour votre Don !</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #0d7377;
+            --accent-gold: #d4af37;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .success-card {
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 3rem;
+            text-align: center;
+        }
+        
+        .success-icon {
+            font-size: 5rem;
+            color: #28a745;
+            margin-bottom: 1.5rem;
+            animation: bounce 1s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .amount-highlight {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+            margin: 1rem 0;
+        }
+        
+        .receipt-box {
+            background: #f8f9fa;
+            border: 2px dashed var(--primary-teal);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .btn-home {
+            background: linear-gradient(135deg, var(--primary-teal), #14b8a6);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: transform 0.3s;
+        }
+        
+        .btn-home:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-card">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        
+        <h1>Baraka Allah Fikoum !</h1>
+        <p class="lead">Votre don a été enregistré avec succès.</p>
+        
+        <div class="amount-highlight">
+            {{ donation.amount|floatformat:0 }} FCFA
+        </div>
+        
+        <p>{{ donation.get_donation_type_display }}</p>
+        
+        <div class="receipt-box">
+            <h5><i class="fas fa-receipt"></i> Récapitulatif</h5>
+            <hr>
+            <p><strong>Donateur :</strong> 
+                {% if donation.is_anonymous %}
+                    <em>Anonyme</em>
+                {% else %}
+                    {{ donation.donor_name }}
+                {% endif %}
+            </p>
+            <p><strong>Montant :</strong> {{ donation.amount|floatformat:0 }} FCFA</p>
+            <p><strong>Type :</strong> {{ donation.get_donation_type_display }}</p>
+            <p><strong>Méthode :</strong> {{ donation.get_payment_method_display }}</p>
+            {% if donation.transaction_id %}
+                <p><strong>Transaction :</strong> {{ donation.transaction_id }}</p>
+            {% endif %}
+            <p><strong>Date :</strong> {{ donation.created_at|date:"d/m/Y H:i" }}</p>
+        </div>
+        
+        <div class="alert alert-success">
+            <i class="fas fa-heart"></i>
+            <strong>Qu'Allah accepte votre sadaqa et vous récompense abondamment !</strong>
+            <p class="mb-0 mt-2">
+                Votre générosité aide à maintenir la mosquée, soutenir l'école, 
+                et prendre soin des orphelins du Centre Oumm Souleymane.
+            </p>
+        </div>
+        
+        <a href="{% url 'website:index' %}" class="btn-home">
+            <i class="fas fa-home"></i> Retour à l'Accueil
+        </a>
+        
+        <p class="mt-3 text-muted">
+            Un reçu vous sera envoyé par email si vous avez fourni une adresse email.
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,295 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}École{% endblock %} - Centre Oumm Souleymane</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #0d7377;
+            --primary-dark: #032c30;
+            --accent-gold: #d4af37;
+            --light-teal: #14b8a6;
+        }
+        body { 
+            background: #f8f9fa; 
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Sidebar avec scroll */
+        .sidebar {
+            min-height: 100vh;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary-teal) 50%, #0f5f5f 100%);
+            color: white; 
+            position: fixed; 
+            width: 250px;
+            box-shadow: 3px 0 15px rgba(13,115,119,0.2);
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 1000;
+        }
+        
+        /* Scrollbar personnalisée pour la sidebar */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 10px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #e6c15b;
+        }
+        
+        /* Logo fixe en haut */
+        .sidebar .logo { 
+            padding: 1.5rem; 
+            text-align: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            background: rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .sidebar .logo img { 
+            width: 60px; 
+            background: white; 
+            border-radius: 50%; 
+            padding: 5px; 
+        }
+        
+        .sidebar .logo h5 { 
+            color: white; 
+            font-weight: 700; 
+            margin-top: 0.5rem; 
+            margin-bottom: 0.25rem;
+        }
+        
+        .sidebar .logo .subtitle { 
+            color: var(--accent-gold); 
+            font-size: 0.85rem; 
+        }
+        
+        /* Navigation scrollable */
+        .sidebar .nav-scrollable {
+            padding-bottom: 2rem;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.95); 
+            padding: 0.9rem 1.5rem;
+            border-left: 3px solid transparent; 
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar .nav-link:hover {
+            background: rgba(255,255,255,0.15);
+            border-left-color: var(--accent-gold); 
+            padding-left: 1.8rem;
+        }
+        
+        .sidebar .nav-link.active {
+            background: rgba(212,175,55,0.2);
+            border-left-color: var(--accent-gold); 
+            font-weight: 600;
+        }
+        
+        .sidebar .nav-link i { 
+            width: 25px; 
+            margin-right: 12px; 
+        }
+        
+        .sidebar hr {
+            border-color: rgba(255,255,255,0.2);
+            margin: 0.5rem 1rem;
+        }
+        
+        /* Main content */
+        .main-content { 
+            margin-left: 250px; 
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .navbar-top {
+            background: white; 
+            padding: 1rem 2rem; 
+            margin-bottom: 2rem;
+            border-radius: 10px; 
+            border-left: 4px solid var(--primary-teal);
+            box-shadow: 0 2px 10px rgba(13,115,119,0.1);
+        }
+        
+        .card {
+            border: none; 
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(13,115,119,0.08); 
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            padding: 1.5rem; 
+            border-radius: 15px; 
+            color: white;
+            box-shadow: 0 4px 15px rgba(13,115,119,0.15); 
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover { 
+            transform: translateY(-8px); 
+        }
+        
+        .stat-card.teal { 
+            background: linear-gradient(135deg, var(--primary-teal), var(--light-teal)); 
+        }
+        
+        .stat-card.green { 
+            background: linear-gradient(135deg, #198754, #20c997); 
+        }
+        
+        .stat-card.orange { 
+            background: linear-gradient(135deg, #fd7e14, #ffc107); 
+        }
+        
+        .stat-card.gold { 
+            background: linear-gradient(135deg, var(--accent-gold), #e6c15b); 
+        }
+        
+        .btn-primary { 
+            background: var(--primary-teal); 
+            border: none; 
+        }
+        
+        .btn-primary:hover { 
+            background: var(--primary-dark); 
+        }
+        
+        .table thead { 
+            background: linear-gradient(135deg, var(--primary-teal), var(--light-teal)); 
+            color: white; 
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar scrollable -->
+        <div class="sidebar">
+            <div class="logo">
+                <img src="{% static 'images/logo.png' %}" alt="Logo">
+                <h5>Portail École</h5>
+                <p class="subtitle mb-0">🎓 Gestion Scolaire</p>
+            </div>
+            
+            <nav class="nav flex-column nav-scrollable">
+                <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" 
+                   href="{% url 'school:dashboard' %}">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                
+                <hr>
+                
+                <a class="nav-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}" 
+                   href="{% url 'school:student_list' %}">
+                    <i class="fas fa-user-graduate"></i> Élèves
+                </a>
+                
+                <a class="nav-link {% if 'classe' in request.resolver_match.url_name %}active{% endif %}" 
+                   href="{% url 'school:classe_list' %}">
+                    <i class="fas fa-chalkboard"></i> Classes
+                </a>
+                
+                <a class="nav-link {% if 'exam' in request.resolver_match.url_name %}active{% endif %}" 
+                   href="{% url 'school:exam_list' %}">
+                    <i class="fas fa-file-alt"></i> Examens
+                </a>
+                
+                <a class="nav-link {% if 'grade' in request.resolver_match.url_name %}active{% endif %}" 
+                   href="{% url 'school:grade_list' %}">
+                    <i class="fas fa-clipboard-list"></i> Notes
+                </a>
+                
+                <hr>
+                
+                <a class="nav-link {% if 'payment' in request.resolver_match.url_name %}active{% endif %}" 
+                   href="{% url 'school:payment_list' %}">
+                    <i class="fas fa-money-bill-wave"></i> Paiements
+                </a>
+                
+                <a class="nav-link {% if 'attendance' in request.resolver_match.url_name %}active{% endif %}" 
+                   href="{% url 'school:attendance_list' %}">
+                    <i class="fas fa-calendar-check"></i> Présences
+                </a>
+                
+                <hr>
+                
+                <a class="nav-link" href="{% url 'accounts:dashboard' %}">
+                    <i class="fas fa-arrow-left"></i> Dashboard Principal
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main content -->
+        <div class="main-content flex-grow-1">
+            <nav class="navbar-top d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="mb-0" style="color: var(--primary-dark);">{% block page_title %}École{% endblock %}</h4>
+                    <small class="text-muted">{% block page_subtitle %}{% endblock %}</small>
+                </div>
+                <div>
+                    <strong>{{ user.get_full_name }}</strong>
+                    <span class="badge ms-2" style="background: var(--primary-teal);">{{ user.get_role_display }}</span>
+                </div>
+            </nav>
+            
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html> 

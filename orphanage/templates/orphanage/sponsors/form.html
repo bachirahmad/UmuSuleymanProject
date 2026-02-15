@@ -1,0 +1,121 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}{{ action }} un Parrain{% endblock %}
+{% block page_title %}{{ action }} un Parrain/Sponsor{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+        <h5 class="mb-0"><i class="fas fa-hand-holding-heart"></i> {{ action }} un Parrain</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Section 1: Informations -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-user"></i> Informations du Parrain</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Type de parrain *</strong></label>
+                        {{ form.sponsor_type }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Nom complet *</strong></label>
+                        {{ form.full_name }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Nom de l'organisation</strong></label>
+                    {{ form.organization_name }}
+                    <small class="text-muted">Si le parrain est une organisation ou entreprise</small>
+                </div>
+            </div>
+            
+            <!-- Section 2: Contact -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-phone"></i> Coordonnées</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Téléphone *</strong></label>
+                        {{ form.phone }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Email</strong></label>
+                        {{ form.email }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Pays</strong></label>
+                        {{ form.country }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Adresse</strong></label>
+                        {{ form.address }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Parrainage -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-donate"></i> Informations de Parrainage</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Date de début *</strong></label>
+                        {{ form.sponsorship_start_date }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Montant mensuel (FCFA) *</strong></label>
+                        {{ form.monthly_amount }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4: Préférences -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-cog"></i> Préférences de Communication</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Moyen de contact préféré</strong></label>
+                        {{ form.preferred_contact_method }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        {{ form.wants_updates }}
+                        <label class="form-check-label"><strong>Souhaite recevoir des nouvelles</strong></label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        {{ form.wants_photos }}
+                        <label class="form-check-label"><strong>Souhaite recevoir des photos</strong></label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 5: Remarques -->
+            <div class="mb-4">
+                <label class="form-label"><strong>Remarques</strong></label>
+                {{ form.notes }}
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'orphanage:sponsor_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}Cours Islamiques{% endblock %}
+{% block page_title %}Gestion des Cours Islamiques{% endblock %}
+{% block page_subtitle %}Liste de tous les cours{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-book"></i> Cours Islamiques</h5>
+        <a href="{% url 'cms:course_add' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Ajouter un cours
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Search & Filters -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-6">
+                <input type="text" name="search" class="form-control" 
+                       placeholder="Rechercher un cours..." value="{{ search }}">
+            </div>
+            <div class="col-md-4">
+                <select name="type" class="form-control">
+                    <option value="">Tous les types</option>
+                    <option value="tafsir" {% if course_type == 'tafsir' %}selected{% endif %}>Tafsir</option>
+                    <option value="hadith" {% if course_type == 'hadith' %}selected{% endif %}>Hadith</option>
+                    <option value="fiqh" {% if course_type == 'fiqh' %}selected{% endif %}>Fiqh</option>
+                    <option value="aqidah" {% if course_type == 'aqidah' %}selected{% endif %}>Aqidah</option>
+                    <option value="seerah" {% if course_type == 'seerah' %}selected{% endif %}>Seerah</option>
+                    <option value="arabic" {% if course_type == 'arabic' %}selected{% endif %}>Langue arabe</option>
+                    <option value="tajweed" {% if course_type == 'tajweed' %}selected{% endif %}>Tajweed</option>
+                    <option value="other" {% if course_type == 'other' %}selected{% endif %}>Autre</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="fas fa-search"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Type</th>
+                        <th>Niveau</th>
+                        <th>Enseignant</th>
+                        <th>Ordre</th>
+                        <th>Vues</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td>
+                            <strong>{{ course.title }}</strong>
+                            <br><small class="text-muted">
+                                {% if course.audio_file %}<i class="fas fa-volume-up"></i>{% endif %}
+                                {% if course.video_file %}<i class="fas fa-video"></i>{% endif %}
+                                {% if course.pdf_file %}<i class="fas fa-file-pdf"></i>{% endif %}
+                            </small>
+                        </td>
+                        <td><span class="badge bg-info">{{ course.get_type_display }}</span></td>
+                        <td>{{ course.get_level_display }}</td>
+                        <td>{{ course.teacher }}</td>
+                        <td>{{ course.order }}</td>
+                        <td><i class="fas fa-eye"></i> {{ course.views_count }}</td>
+                        <td>
+                            <span class="badge bg-{{ course.is_published|yesno:'success,secondary' }}">
+                                {{ course.is_published|yesno:"Publié,Brouillon" }}
+                            </span>
+                        </td>
+                        <td class="table-actions">
+                            <a href="{% url 'cms:course_edit' course.pk %}" class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'cms:course_delete' course.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">Aucun cours trouvé</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

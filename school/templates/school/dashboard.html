@@ -1,0 +1,151 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Dashboard École{% endblock %}
+{% block page_title %}Dashboard École{% endblock %}
+{% block page_subtitle %}Vue d'ensemble de l'activité scolaire{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Stats Cards -->
+    <div class="col-md-3">
+        <div class="stat-card teal text-center">
+            <i class="fas fa-user-graduate fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.total_students }}</h2>
+            <p class="mb-0">Élèves actifs</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card green text-center">
+            <i class="fas fa-chalkboard-teacher fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.total_teachers }}</h2>
+            <p class="mb-0">Enseignants</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card orange text-center">
+            <i class="fas fa-chalkboard fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.total_classes }}</h2>
+            <p class="mb-0">Classes</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card gold text-center">
+            <i class="fas fa-money-bill-wave fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.payments_this_month|floatformat:0 }}</h2>
+            <p class="mb-0">FCFA ce mois</p>
+        </div>
+    </div>
+</div>
+
+<!-- Année académique courante -->
+{% if current_year %}
+<div class="alert alert-info">
+    <i class="fas fa-calendar-alt"></i> <strong>Année académique en cours :</strong> {{ current_year.name }}
+</div>
+{% endif %}
+
+<!-- Actions rapides -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'school:student_add' %}" class="btn btn-outline-primary w-100 p-3">
+                            <i class="fas fa-user-plus fa-2x d-block mb-2"></i>
+                            <strong>Nouvel Élève</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'school:payment_add' %}" class="btn btn-outline-success w-100 p-3">
+                            <i class="fas fa-cash-register fa-2x d-block mb-2"></i>
+                            <strong>Enregistrer Paiement</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'school:attendance_bulk' %}" class="btn btn-outline-warning w-100 p-3">
+                            <i class="fas fa-clipboard-check fa-2x d-block mb-2"></i>
+                            <strong>Prendre Présences</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'school:grade_add' %}" class="btn btn-outline-info w-100 p-3">
+                            <i class="fas fa-pen fa-2x d-block mb-2"></i>
+                            <strong>Ajouter Note</strong>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <!-- Recent Students -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-user-graduate"></i> Nouveaux Élèves</h5>
+                <a href="{% url 'school:student_list' %}" class="btn btn-sm btn-outline-primary">Voir tout</a>
+            </div>
+            <div class="card-body">
+                {% if recent_students %}
+                    <div class="list-group list-group-flush">
+                        {% for student in recent_students %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ student.get_full_name }}</strong><br>
+                                <small class="text-muted">
+                                    {{ student.registration_number }} - {{ student.classe }}
+                                </small>
+                            </div>
+                            <a href="{% url 'school:student_detail' student.pk %}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Aucun nouvel élève</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Payments -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-money-bill-wave"></i> Paiements Récents</h5>
+                <a href="{% url 'school:payment_list' %}" class="btn btn-sm btn-outline-primary">Voir tout</a>
+            </div>
+            <div class="card-body">
+                {% if recent_payments %}
+                    <div class="list-group list-group-flush">
+                        {% for payment in recent_payments %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ payment.student.get_full_name }}</strong><br>
+                                <small class="text-muted">
+                                    {{ payment.fee_type.name }} - {{ payment.amount }} FCFA
+                                </small>
+                            </div>
+                            <span class="badge bg-success">{{ payment.get_payment_method_display }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Aucun paiement récent</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

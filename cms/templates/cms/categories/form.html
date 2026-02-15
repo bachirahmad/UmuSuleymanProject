@@ -1,0 +1,58 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}{{ action }} une catégorie{% endblock %}
+{% block page_title %}{{ action }} une Catégorie{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fas fa-tags"></i> {{ action }} une Catégorie</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Nom de la catégorie *</strong></label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <div class="text-danger">{{ form.name.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Type *</strong></label>
+                    {{ form.type }}
+                    <small class="text-muted d-block">À quel type de contenu cette catégorie s'applique ?</small>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label"><strong>Description</strong></label>
+                {{ form.description }}
+            </div>
+            
+            <div class="mb-3">
+                <div class="form-check">
+                    {{ form.is_active }}
+                    <label class="form-check-label" for="{{ form.is_active.id_for_label }}">
+                        <strong>Catégorie active</strong>
+                    </label>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'cms:category_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-warning">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

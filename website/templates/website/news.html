@@ -1,0 +1,373 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - Centre Oumm Souleymane</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #f8f6f1;
+            color: #333;
+        }
+
+        /* Header */
+        .navbar {
+            background: linear-gradient(135deg, #032c30, #0d7377);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+        }
+
+        .nav-brand h1 {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 0.9rem;
+            color: #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #d4af37;
+        }
+
+        /* Page Content */
+        .news-page {
+            padding: 4rem 2rem;
+            min-height: 80vh;
+        }
+
+        .news-page .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #dc3545;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .news-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .news-header h1 {
+            font-size: 2.5rem;
+            color: #032c30;
+            margin-bottom: 1rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #dc3545;
+            color: #dc3545;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #dc3545;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .news-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.1);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .news-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #d4af37;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-content h3 {
+            font-size: 1.3rem;
+            color: #032c30;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .news-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: #dc3545;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #032c30;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo">
+                    <div>
+                        <h1>Centre Oumm Souleymane</h1>
+                        <p class="arabic-text">مركز أم سليمان</p>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'website:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'website:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <section class="news-page">
+        <div class="container">
+            <a href="{% url 'website:index' %}" class="back-link">← Retour</a>
+            
+            <div class="news-header">
+                <h1>📰 Toutes les Actualités</h1>
+                <p>Suivez l'actualité du Centre Oumm Souleymane</p>
+            </div>
+
+            <!-- Filters -->
+            {% if categories %}
+            <div class="filters">
+                <a href="{% url 'website:news' %}" class="filter-btn {% if not selected_category %}active{% endif %}">Toutes</a>
+                {% for category in categories %}
+                <a href="?category={{ category.id }}" class="filter-btn {% if selected_category == category.id|stringformat:'s' %}active{% endif %}">
+                    {{ category.name }}
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- News Grid -->
+            {% if news %}
+            <div class="news-grid">
+                {% for article in news %}
+                <article class="news-card">
+                    <div class="news-image">
+                        {% if article.featured_image %}
+                            <img src="{{ article.featured_image.url }}" alt="{{ article.title }}">
+                        {% else %}
+                            <div class="image-placeholder">
+                                <span>📸</span>
+                            </div>
+                        {% endif %}
+                        {% if article.category %}
+                            <span class="news-category">{{ article.category.name }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="news-content">
+                        <p class="news-date">📅 {{ article.published_at|date:"d F Y" }}</p>
+                        <h3>{{ article.title }}</h3>
+                        <p>{{ article.excerpt|truncatewords:20 }}</p>
+                        <a href="{% url 'website:news_detail' article.slug %}" class="read-more">
+                            Lire la suite →
+                        </a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="text-align:center; color:#666; font-size:1.2rem;">Aucune actualité disponible</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Centre Oumm Souleymane</h3>
+                    <p>Un lieu d'apprentissage et de spiritualité</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 Kaolack, Sénégal</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Centre Oumm Souleymane</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

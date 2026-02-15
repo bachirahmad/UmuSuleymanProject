@@ -1,0 +1,253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faire un Don - Centre Oumm Souleymane</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #0d7377;
+            --accent-gold: #d4af37;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .donation-container {
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .donation-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary-teal), #14b8a6);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .card-header-custom h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .card-header-custom p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.95;
+        }
+        
+        .card-body-custom {
+            padding: 2.5rem;
+        }
+        
+        .info-box {
+            background: #f0f9fa;
+            border-left: 4px solid var(--primary-teal);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0.75rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 3px rgba(13,115,119,0.1);
+        }
+        
+        .btn-donate {
+            background: linear-gradient(135deg, var(--primary-teal), #14b8a6);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            width: 100%;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-donate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(13,115,119,0.3);
+            color: white;
+        }
+        
+        .amount-suggestions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .amount-btn {
+            background: white;
+            border: 2px solid var(--primary-teal);
+            color: var(--primary-teal);
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .amount-btn:hover, .amount-btn.active {
+            background: var(--primary-teal);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="donation-container">
+        <div class="donation-card">
+            <div class="card-header-custom">
+                <h1><i class="fas fa-hand-holding-heart"></i> Faire un Don</h1>
+                <p>Votre générosité fait la différence</p>
+            </div>
+            
+            <div class="card-body-custom">
+                <div class="info-box">
+                    <p class="mb-0">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Baraka Allah Fikoum !</strong> Votre don aide à soutenir la mosquée, 
+                        l'école, et l'orphelinat du Centre Oumm Souleymane.
+                    </p>
+                </div>
+                
+                <form method="post" id="donationForm">
+                    {% csrf_token %}
+                    
+                    <!-- Informations du donateur -->
+                    <h5 style="color: var(--primary-teal); margin-bottom: 1rem;">
+                        <i class="fas fa-user"></i> Vos Informations
+                    </h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.donor_name.label }}</label>
+                        {{ form.donor_name }}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.donor_phone.label }}</label>
+                            {{ form.donor_phone }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.donor_email.label }}</label>
+                            {{ form.donor_email }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            {{ form.is_anonymous }}
+                            <label class="form-check-label">
+                                {{ form.is_anonymous.label }}
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- Détails du don -->
+                    <h5 style="color: var(--primary-teal); margin-bottom: 1rem;">
+                        <i class="fas fa-donate"></i> Votre Don
+                    </h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.donation_type.label }}</label>
+                        {{ form.donation_type }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.amount.label }}</label>
+                        <div class="amount-suggestions">
+                            <button type="button" class="amount-btn" data-amount="5000">5 000 FCFA</button>
+                            <button type="button" class="amount-btn" data-amount="10000">10 000 FCFA</button>
+                            <button type="button" class="amount-btn" data-amount="25000">25 000 FCFA</button>
+                            <button type="button" class="amount-btn" data-amount="50000">50 000 FCFA</button>
+                            <button type="button" class="amount-btn" data-amount="100000">100 000 FCFA</button>
+                            <button type="button" class="amount-btn" data-amount="0">Autre montant</button>
+                        </div>
+                        {{ form.amount }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.message.label }}</label>
+                        {{ form.message }}
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- Paiement -->
+                    <h5 style="color: var(--primary-teal); margin-bottom: 1rem;">
+                        <i class="fas fa-credit-card"></i> Méthode de Paiement
+                    </h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.payment_method.label }}</label>
+                        {{ form.payment_method }}
+                    </div>
+                    
+                    <button type="submit" class="btn-donate">
+                        <i class="fas fa-heart"></i> Faire le Don
+                    </button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <a href="{% url 'website:index' %}" style="color: var(--primary-teal); text-decoration: none;">
+                        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Suggestions de montant
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const amount = this.dataset.amount;
+                const amountInput = document.getElementById('id_amount');
+                
+                // Enlever active de tous les boutons
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                
+                if (amount !== '0') {
+                    amountInput.value = amount;
+                    this.classList.add('active');
+                } else {
+                    amountInput.value = '';
+                    amountInput.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

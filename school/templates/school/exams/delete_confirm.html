@@ -1,0 +1,37 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Supprimer Examen{% endblock %}
+{% block page_title %}Supprimer un Examen{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Confirmation de suppression</h5>
+    </div>
+    <div class="card-body">
+        <p class="lead">Êtes-vous sûr de vouloir supprimer cet examen ?</p>
+        
+        <div class="alert alert-warning">
+            <strong>{{ exam.name }}</strong><br>
+            Type : {{ exam.get_exam_type_display }}<br>
+            Matière : {{ exam.subject.name }}<br>
+            Classe : {{ exam.classe.name }}<br>
+            Date : {{ exam.date|date:"d/m/Y" }}
+        </div>
+        
+        <p class="text-danger">
+            <strong>Attention !</strong> Cette action supprimera également toutes les notes associées à cet examen !
+        </p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <a href="{% url 'school:exam_list' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Annuler
+            </a>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Supprimer définitivement
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

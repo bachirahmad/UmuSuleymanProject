@@ -1,0 +1,48 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Présences en Masse{% endblock %}
+{% block page_title %}Enregistrement des Présences{% endblock %}
+{% block page_subtitle %}Étape 1 : Sélectionnez une classe et une date{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="fas fa-users"></i> Prendre les Présences (Classe entière)</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> 
+            <strong>Enregistrement en masse</strong> : Sélectionnez une classe et une date pour marquer 
+            les présences de tous les élèves en une seule fois.
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Classe *</strong></label>
+                    {{ form.classe }}
+                    <small class="text-muted">Choisissez la classe pour laquelle vous souhaitez marquer les présences</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label"><strong>Date *</strong></label>
+                    {{ form.date }}
+                    <small class="text-muted">Sélectionnez la date du jour ou une date antérieure</small>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'school:attendance_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-warning">
+                    <i class="fas fa-arrow-right"></i> Continuer vers la saisie
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

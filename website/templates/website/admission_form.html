@@ -1,0 +1,324 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande d'Admission - École Oumm Souleymane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .admission-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .admission-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0d7377, #14b8a6);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .admission-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+        }
+        
+        .admission-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .form-section h3 {
+            color: #0d7377;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group label.required::after {
+            content: ' *';
+            color: #dc3545;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #0d7377;
+            box-shadow: 0 0 0 3px rgba(13,115,119,0.1);
+        }
+        
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #0d7377, #14b8a6);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            margin: 2rem auto 0;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(13,115,119,0.3);
+        }
+        
+        .info-box {
+            background: #f0f9fa;
+            border-left: 4px solid #0d7377;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+        
+        .required-info {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admission-container">
+        <div class="admission-header">
+            <h1>📚 Demande d'Admission</h1>
+            <p>École Oumm Souleymane - Année Académique 2025-2026</p>
+        </div>
+
+        <div class="admission-form">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="info-box">
+                <strong>ℹ️ Information importante :</strong>
+                <p>Veuillez remplir tous les champs marqués d'un astérisque (*). Une fois votre demande soumise, 
+                notre équipe vous contactera sous 48h pour les prochaines étapes.</p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- Section 1: Informations de l'élève -->
+                <div class="form-section">
+                    <h3>👨‍🎓 Informations de l'Élève</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Prénom</label>
+                            {{ form.student_first_name }}
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Nom</label>
+                            {{ form.student_last_name }}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Date de naissance</label>
+                            {{ form.student_birth_date }}
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Lieu de naissance</label>
+                            {{ form.student_birth_place }}
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Genre</label>
+                            {{ form.student_gender }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Niveau demandé -->
+                <div class="form-section">
+                    <h3>🎓 Niveau Demandé</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Niveau</label>
+                            {{ form.niveau }}
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Classe souhaitée</label>
+                            {{ form.classe_souhaitee }}
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Année académique</label>
+                            {{ form.annee_academique }}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>École précédente</label>
+                            {{ form.ancienne_ecole }}
+                        </div>
+                        <div class="form-group">
+                            <label>Dernière classe fréquentée</label>
+                            {{ form.classe_precedente }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Informations Parent/Tuteur -->
+                <div class="form-section">
+                    <h3>👨‍👩‍👧 Informations du Parent/Tuteur</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Nom complet</label>
+                            {{ form.parent_name }}
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Téléphone</label>
+                            {{ form.parent_phone }}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            {{ form.parent_email }}
+                        </div>
+                        <div class="form-group">
+                            <label>Profession</label>
+                            {{ form.parent_profession }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Adresse complète</label>
+                        {{ form.parent_address }}
+                    </div>
+                </div>
+
+                <!-- Section 4: Contact d'urgence -->
+                <div class="form-section">
+                    <h3>🚨 Contact d'Urgence</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Nom du contact</label>
+                            {{ form.emergency_contact }}
+                        </div>
+                        <div class="form-group">
+                            <label class="required">Téléphone</label>
+                            {{ form.emergency_phone }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Informations complémentaires -->
+                <div class="form-section">
+                    <h3>🏥 Informations Complémentaires</h3>
+                    
+                    <div class="form-group">
+                        <label>Problèmes de santé</label>
+                        {{ form.health_issues }}
+                        <small style="color: #666;">Allergies, maladies chroniques, traitements...</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Besoins spéciaux</label>
+                        {{ form.special_needs }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message ou remarques</label>
+                        {{ form.message }}
+                    </div>
+                </div>
+
+                <p class="required-info">* Champs obligatoires</p>
+
+                <button type="submit" class="btn-submit">
+                    📝 Soumettre la Demande d'Admission
+                </button>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{% url 'website:index' %}" style="color: #0d7377; text-decoration: none;">
+                ← Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</body>
+</html>

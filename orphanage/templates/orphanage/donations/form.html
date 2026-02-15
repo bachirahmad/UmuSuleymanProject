@@ -1,0 +1,135 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}{{ action }} un Don{% endblock %}
+{% block page_title %}{{ action }} un Don{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+        <h5 class="mb-0"><i class="fas fa-donate"></i> {{ action }} un Don</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Section 1: Donateur -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-user"></i> Informations du Donateur</h5>
+                <hr>
+                <div class="mb-3">
+                    <div class="form-check">
+                        {{ form.is_anonymous }}
+                        <label class="form-check-label"><strong>Don anonyme</strong></label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Nom du donateur</strong></label>
+                        {{ form.donor_name }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Email</strong></label>
+                        {{ form.donor_email }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label"><strong>Téléphone</strong></label>
+                        {{ form.donor_phone }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: Don -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-gift"></i> Détails du Don</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Type de don *</strong></label>
+                        {{ form.donation_type }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Date du don *</strong></label>
+                        {{ form.donation_date }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Montant (FCFA)</strong></label>
+                    {{ form.amount }}
+                    <small class="text-muted">Pour les dons monétaires</small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Description</strong></label>
+                    {{ form.description }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Articles donnés</strong></label>
+                    {{ form.items }}
+                    <small class="text-muted">Pour les dons en nature: vêtements, nourriture, fournitures...</small>
+                </div>
+            </div>
+            
+            <!-- Section 3: Paiement -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-credit-card"></i> Paiement</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Méthode de paiement</strong></label>
+                        {{ form.payment_method }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Numéro de référence</strong></label>
+                        {{ form.reference_number }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4: Attribution -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-child"></i> Attribution (Optionnel)</h5>
+                <hr>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Orphelin spécifique</strong></label>
+                    {{ form.designated_orphan }}
+                    <small class="text-muted">Si le don est destiné à un enfant en particulier</small>
+                </div>
+            </div>
+            
+            <!-- Section 5: Reçu -->
+            <div class="mb-4">
+                <h5 style="color: var(--primary-pink);"><i class="fas fa-receipt"></i> Reçu</h5>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="form-check">
+                            {{ form.receipt_issued }}
+                            <label class="form-check-label"><strong>Reçu délivré</strong></label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label"><strong>Numéro de reçu</strong></label>
+                        {{ form.receipt_number }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 6: Remarques -->
+            <div class="mb-4">
+                <label class="form-label"><strong>Remarques</strong></label>
+                {{ form.notes }}
+            </div>
+            
+            <hr>
+            
+            <div class="text-end">
+                <a href="{% url 'orphanage:donation_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}Actualités{% endblock %}
+{% block page_title %}Gestion des Actualités{% endblock %}
+{% block page_subtitle %}Liste de tous les articles{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-newspaper"></i> Actualités</h5>
+        <a href="{% url 'cms:news_add' %}" class="btn btn-danger">
+            <i class="fas fa-plus"></i> Nouvelle actualité
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Search & Filters -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-6">
+                <input type="text" name="search" class="form-control" 
+                       placeholder="Rechercher une actualité..." value="{{ search }}">
+            </div>
+            <div class="col-md-4">
+                <select name="status" class="form-control">
+                    <option value="">Tous les statuts</option>
+                    <option value="draft" {% if status == 'draft' %}selected{% endif %}>Brouillon</option>
+                    <option value="published" {% if status == 'published' %}selected{% endif %}>Publié</option>
+                    <option value="archived" {% if status == 'archived' %}selected{% endif %}>Archivé</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-danger w-100">
+                    <i class="fas fa-search"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Catégorie</th>
+                        <th>Auteur</th>
+                        <th>Date</th>
+                        <th>Vues</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for article in news %}
+                    <tr>
+                        <td>
+                            <strong>{{ article.title }}</strong>
+                            {% if article.featured_image %}
+                            <br><small class="text-muted"><i class="fas fa-image"></i> Image</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if article.category %}
+                                <span class="badge bg-secondary">{{ article.category.name }}</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ article.author.get_full_name|default:"-" }}</td>
+                        <td>{{ article.published_at|date:"d/m/Y" }}</td>
+                        <td><i class="fas fa-eye"></i> {{ article.views_count }}</td>
+                        <td>
+                            {% if article.status == 'draft' %}
+                                <span class="badge bg-secondary">Brouillon</span>
+                            {% elif article.status == 'published' %}
+                                <span class="badge bg-success">Publié</span>
+                            {% else %}
+                                <span class="badge bg-warning">Archivé</span>
+                            {% endif %}
+                        </td>
+                        <td class="table-actions">
+                            <a href="{% url 'cms:news_edit' article.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'cms:news_delete' article.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Aucune actualité trouvée</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

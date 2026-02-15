@@ -1,0 +1,201 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}Dashboard Orphelinat{% endblock %}
+{% block page_title %}Dashboard Orphelinat{% endblock %}
+{% block page_subtitle %}Vue d'ensemble de l'orphelinat{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Stats Cards -->
+    <div class="col-md-3">
+        <div class="stat-card pink text-center">
+            <i class="fas fa-child fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.total_orphans }}</h2>
+            <p class="mb-0">Orphelins actifs</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card gold text-center">
+            <i class="fas fa-hand-holding-heart fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.sponsored_orphans }}</h2>
+            <p class="mb-0">Parrainés</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card green text-center">
+            <i class="fas fa-users fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.active_sponsors }}</h2>
+            <p class="mb-0">Parrains actifs</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card blue text-center">
+            <i class="fas fa-donate fa-3x mb-2"></i>
+            <h2 class="mb-0">{{ stats.total_donations_month|floatformat:0 }}</h2>
+            <p class="mb-0">FCFA ce mois</p>
+        </div>
+    </div>
+</div>
+
+<!-- Actions rapides -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'orphanage:orphan_add' %}" class="btn btn-outline-primary w-100 p-3">
+                            <i class="fas fa-child-plus fa-2x d-block mb-2"></i>
+                            <strong>Nouvel Orphelin</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'orphanage:sponsor_add' %}" class="btn btn-outline-success w-100 p-3">
+                            <i class="fas fa-user-plus fa-2x d-block mb-2"></i>
+                            <strong>Nouveau Parrain</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'orphanage:donation_add' %}" class="btn btn-outline-warning w-100 p-3">
+                            <i class="fas fa-hand-holding-usd fa-2x d-block mb-2"></i>
+                            <strong>Enregistrer Don</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'orphanage:orphan_list' %}" class="btn btn-outline-info w-100 p-3">
+                            <i class="fas fa-list fa-2x d-block mb-2"></i>
+                            <strong>Voir Orphelins</strong>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alertes -->
+{% if stats.pending_follow_ups > 0 %}
+<div class="alert alert-warning">
+    <i class="fas fa-exclamation-triangle"></i>
+    <strong>{{ stats.pending_follow_ups }} suivi(s) médical(aux) prévu(s)</strong>
+</div>
+{% endif %}
+
+<!-- Activité récente -->
+<div class="row">
+    <!-- Nouveaux orphelins -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+                <h5 class="mb-0"><i class="fas fa-child"></i> Nouveaux Orphelins</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_orphans %}
+                    <div class="list-group list-group-flush">
+                        {% for orphan in recent_orphans %}
+                        <div class="list-group-item d-flex align-items-center">
+                            {% if orphan.photo %}
+                                <img src="{{ orphan.photo.url }}" class="orphan-photo me-3" alt="{{ orphan.get_full_name }}">
+                            {% else %}
+                                <div class="orphan-photo me-3" style="background: var(--light-pink); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                    👶
+                                </div>
+                            {% endif %}
+                            <div class="flex-grow-1">
+                                <strong>{{ orphan.get_full_name }}</strong><br>
+                                <small class="text-muted">
+                                    {{ orphan.age }} ans - Admission: {{ orphan.admission_date|date:"d/m/Y" }}
+                                </small>
+                            </div>
+                            <a href="{% url 'orphanage:orphan_detail' orphan.pk %}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Aucun orphelin récent</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dons récents -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+                <h5 class="mb-0"><i class="fas fa-donate"></i> Dons Récents</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_donations %}
+                    <div class="list-group list-group-flush">
+                        {% for donation in recent_donations %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>
+                                    {% if donation.is_anonymous %}
+                                        <em class="text-muted">Anonyme</em>
+                                    {% else %}
+                                        {{ donation.donor_name }}
+                                    {% endif %}
+                                </strong><br>
+                                <small class="text-muted">
+                                    {{ donation.get_donation_type_display }} - {{ donation.donation_date|date:"d/m/Y" }}
+                                </small>
+                            </div>
+                            {% if donation.amount %}
+                                <span class="badge bg-success" style="font-size: 0.9rem;">{{ donation.amount|floatformat:0 }} FCFA</span>
+                            {% else %}
+                                <span class="badge bg-info">Don en nature</span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Aucun don récent</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Orphelins non parrainés -->
+{% if unsponsored_orphans %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, var(--accent-gold), #e6c15b); color: white;">
+                <h5 class="mb-0"><i class="fas fa-heart-broken"></i> Orphelins en Attente de Parrainage</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for orphan in unsponsored_orphans %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                {% if orphan.photo %}
+                                    <img src="{{ orphan.photo.url }}" class="orphan-photo mb-3" alt="{{ orphan.get_full_name }}" style="width: 80px; height: 80px;">
+                                {% else %}
+                                    <div class="orphan-photo mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">👶</div>
+                                {% endif %}
+                                <h6>{{ orphan.get_full_name }}</h6>
+                                <p class="text-muted mb-2">{{ orphan.age }} ans</p>
+                                <p class="mb-2"><strong>{{ orphan.monthly_cost|floatformat:0 }} FCFA/mois</strong></p>
+                                <a href="{% url 'orphanage:orphan_detail' orphan.pk %}" class="btn btn-sm btn-primary">Voir profil</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

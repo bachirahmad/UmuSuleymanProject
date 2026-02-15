@@ -1,0 +1,117 @@
+{% extends 'orphanage/base_orphanage.html' %}
+
+{% block title %}Liste des Dons{% endblock %}
+{% block page_title %}Gestion des Dons{% endblock %}
+{% block page_subtitle %}{{ donations.count }} don(s){% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header" style="background: white; color: var(--primary-dark); border-bottom: 2px solid var(--primary-pink);">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="fas fa-donate"></i> Dons Reçus</h5>
+            <a href="{% url 'orphanage:donation_add' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Enregistrer Don
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        <!-- Statistiques -->
+        <div class="alert alert-info mb-4">
+            <i class="fas fa-chart-line"></i>
+            <strong>Total dons monétaires :</strong> {{ total_monetary|floatformat:0 }} FCFA
+        </div>
+        
+        <!-- Filtres -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-6">
+                <select name="type" class="form-control">
+                    <option value="">Tous les types</option>
+                    <option value="monetary" {% if selected_type == 'monetary' %}selected{% endif %}>Dons monétaires</option>
+                    <option value="material" {% if selected_type == 'material' %}selected{% endif %}>Dons en nature</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Donateur</th>
+                        <th>Type</th>
+                        <th>Montant</th>
+                        <th>Méthode</th>
+                        <th>Orphelin</th>
+                        <th>Reçu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donation in donations %}
+                    <tr>
+                        <td>{{ donation.donation_date|date:"d/m/Y" }}</td>
+                        <td>
+                            {% if donation.is_anonymous %}
+                                <em class="text-muted">Anonyme</em>
+                            {% else %}
+                                <strong>{{ donation.donor_name }}</strong>
+                                {% if donation.donor_phone %}
+                                    <br><small>{{ donation.donor_phone }}</small>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ donation.get_donation_type_display }}</span>
+                        </td>
+                        <td>
+                            {% if donation.amount %}
+                                <strong style="color: green;">{{ donation.amount|floatformat:0 }} FCFA</strong>
+                            {% else %}
+                                <span class="text-muted">Don en nature</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if donation.payment_method %}
+                                {{ donation.get_payment_method_display }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if donation.designated_orphan %}
+                                <a href="{% url 'orphanage:orphan_detail' donation.designated_orphan.pk %}">
+                                    {{ donation.designated_orphan.get_full_name }}
+                                </a>
+                            {% else %}
+                                <span class="text-muted">Général</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if donation.receipt_issued %}
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check"></i> {{ donation.receipt_number|default:"Oui" }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Non</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            Aucun don enregistré. 
+                            <a href="{% url 'orphanage:donation_add' %}">Enregistrez le premier don</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

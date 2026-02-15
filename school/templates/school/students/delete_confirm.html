@@ -1,0 +1,49 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Supprimer Élève{% endblock %}
+{% block page_title %}Supprimer un Élève{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Confirmation de suppression</h5>
+    </div>
+    <div class="card-body">
+        <p class="lead">Êtes-vous sûr de vouloir supprimer cet élève ?</p>
+        
+        <div class="alert alert-warning">
+            <div class="d-flex align-items-center">
+                {% if student.photo %}
+                    <img src="{{ student.photo.url }}" class="rounded-circle me-3" 
+                         style="width:60px; height:60px; object-fit:cover;">
+                {% endif %}
+                <div>
+                    <strong>{{ student.get_full_name }}</strong><br>
+                    <small>Matricule : {{ student.registration_number }}</small><br>
+                    <small>Classe : {{ student.classe|default:"-" }}</small>
+                </div>
+            </div>
+        </div>
+        
+        <p class="text-danger">
+            <strong>Attention !</strong> Cette action supprimera également :
+        </p>
+        <ul>
+            <li>Toutes les notes de l'élève</li>
+            <li>L'historique des paiements</li>
+            <li>Les présences enregistrées</li>
+        </ul>
+        <p class="text-danger"><strong>Cette action est irréversible !</strong></p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <a href="{% url 'school:student_list' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Annuler
+            </a>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Supprimer définitivement
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

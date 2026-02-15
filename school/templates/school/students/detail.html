@@ -1,0 +1,220 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Fiche Élève{% endblock %}
+{% block page_title %}Fiche Élève{% endblock %}
+{% block page_subtitle %}{{ student.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Informations principales -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                {% if student.photo %}
+                    <img src="{{ student.photo.url }}" alt="{{ student.get_full_name }}" 
+                         class="rounded-circle mb-3" style="width:150px; height:150px; object-fit:cover;">
+                {% else %}
+                    <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width:150px; height:150px;">
+                        <i class="fas fa-user fa-5x text-muted"></i>
+                    </div>
+                {% endif %}
+                
+                <h4>{{ student.get_full_name }}</h4>
+                <p class="text-muted">{{ student.registration_number }}</p>
+                
+                <span class="badge bg-{{ student.is_active|yesno:'success,secondary' }} mb-3">
+                    {{ student.is_active|yesno:"Actif,Inactif" }}
+                </span>
+                
+                <hr>
+                
+                <div class="text-start">
+                    <p><strong><i class="fas fa-chalkboard"></i> Classe :</strong> {{ student.classe|default:"-" }}</p>
+                    <p><strong><i class="fas fa-venus-mars"></i> Genre :</strong> {{ student.get_gender_display }}</p>
+                    <p><strong><i class="fas fa-birthday-cake"></i> Âge :</strong> {{ student.age }} ans</p>
+                    <p><strong><i class="fas fa-calendar"></i> Date de naissance :</strong> {{ student.date_of_birth|date:"d/m/Y" }}</p>
+                    <p><strong><i class="fas fa-map-marker-alt"></i> Lieu :</strong> {{ student.place_of_birth }}</p>
+                </div>
+                
+                <hr>
+                
+                <a href="{% url 'school:student_edit' student.pk %}" class="btn btn-primary w-100 mb-2">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+                <a href="{% url 'school:student_list' %}" class="btn btn-secondary w-100">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste
+                </a>
+            </div>
+        </div>
+        
+        <!-- Informations tuteur -->
+        <div class="card mt-3">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="fas fa-users"></i> Parent/Tuteur</h6>
+            </div>
+            <div class="card-body">
+                <p><strong>Nom :</strong> {{ student.parent_name }}</p>
+                <p><strong>Téléphone :</strong> {{ student.parent_phone }}</p>
+                {% if student.parent_email %}
+                <p><strong>Email :</strong> {{ student.parent_email }}</p>
+                {% endif %}
+                <p><strong>Adresse :</strong><br>{{ student.parent_address }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Détails et onglets -->
+    <div class="col-md-8">
+        <!-- Onglets -->
+        <ul class="nav nav-tabs" id="studentTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="grades-tab" data-bs-toggle="tab" 
+                        data-bs-target="#grades" type="button">
+                    <i class="fas fa-clipboard-list"></i> Notes
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="payments-tab" data-bs-toggle="tab" 
+                        data-bs-target="#payments" type="button">
+                    <i class="fas fa-money-bill-wave"></i> Paiements
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="attendance-tab" data-bs-toggle="tab" 
+                        data-bs-target="#attendance" type="button">
+                    <i class="fas fa-calendar-check"></i> Présences
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="studentTabContent">
+            <!-- Notes -->
+            <div class="tab-pane fade show active" id="grades">
+                <div class="card border-0">
+                    <div class="card-body">
+                        <h5>Notes et Évaluations</h5>
+                        {% if grades %}
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Examen</th>
+                                            <th>Matière</th>
+                                            <th>Note</th>
+                                            <th>%</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for grade in grades %}
+                                        <tr>
+                                            <td>{{ grade.exam.name }}</td>
+                                            <td>{{ grade.exam.subject.name }}</td>
+                                            <td>{{ grade.marks }}/{{ grade.exam.total_marks }}</td>
+                                            <td>
+                                                <span class="badge bg-{{ grade.percentage|floatformat:0|add:'0'|first|add:'0' }}">
+                                                    {{ grade.percentage|floatformat:1 }}%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p class="text-muted">Aucune note enregistrée</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Paiements -->
+            <div class="tab-pane fade" id="payments">
+                <div class="card border-0">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>Historique des Paiements</h5>
+                            <div class="alert alert-info mb-0 py-2">
+                                <strong>Total payé :</strong> {{ total_paid|floatformat:0 }} FCFA
+                            </div>
+                        </div>
+                        
+                        {% if payments %}
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Montant</th>
+                                            <th>Méthode</th>
+                                            <th>Statut</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for payment in payments %}
+                                        <tr>
+                                            <td>{{ payment.payment_date|date:"d/m/Y" }}</td>
+                                            <td>{{ payment.fee_type.name }}</td>
+                                            <td>{{ payment.amount }} FCFA</td>
+                                            <td>{{ payment.get_payment_method_display }}</td>
+                                            <td>
+                                                <span class="badge bg-{{ payment.status }}">
+                                                    {{ payment.get_status_display }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p class="text-muted">Aucun paiement enregistré</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Présences -->
+            <div class="tab-pane fade" id="attendance">
+                <div class="card border-0">
+                    <div class="card-body">
+                        <h5>Statistiques de Présence</h5>
+                        
+                        {% if attendance_stats %}
+                            <div class="row mb-3">
+                                {% for stat in attendance_stats %}
+                                <div class="col-md-3">
+                                    <div class="text-center p-3 border rounded">
+                                        <h4>{{ stat.count }}</h4>
+                                        <small>{{ stat.status }}</small>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        
+                        <h6>Dernières présences</h6>
+                        {% if attendances %}
+                            <div class="list-group">
+                                {% for attendance in attendances %}
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>{{ attendance.date|date:"d/m/Y" }}</span>
+                                        <span class="badge bg-{{ attendance.status }}">
+                                            {{ attendance.get_status_display }}
+                                        </span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-muted">Aucune présence enregistrée</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

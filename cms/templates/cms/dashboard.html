@@ -1,0 +1,148 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}Dashboard CMS{% endblock %}
+{% block page_title %}Dashboard CMS{% endblock %}
+{% block page_subtitle %}Vue d'ensemble du contenu{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Stats Cards -->
+    <div class="col-md-3">
+        <div class="stat-card text-center" style="border-left: 4px solid #0d7377;">
+            <i class="fas fa-microphone fa-2x mb-2" style="color: #0d7377;"></i>
+            <h3>{{ stats.sermons_count }}</h3>
+            <p class="text-muted mb-0">Sermons publiés</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card text-center" style="border-left: 4px solid #28a745;">
+            <i class="fas fa-book fa-2x mb-2" style="color: #28a745;"></i>
+            <h3>{{ stats.courses_count }}</h3>
+            <p class="text-muted mb-0">Cours disponibles</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card text-center" style="border-left: 4px solid #dc3545;">
+            <i class="fas fa-newspaper fa-2x mb-2" style="color: #dc3545;"></i>
+            <h3>{{ stats.news_count }}</h3>
+            <p class="text-muted mb-0">Actualités publiées</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card text-center" style="border-left: 4px solid #ffc107;">
+            <i class="fas fa-photo-video fa-2x mb-2" style="color: #ffc107;"></i>
+            <h3>{{ stats.media_count }}</h3>
+            <p class="text-muted mb-0">Fichiers média</p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-bolt"></i> Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'cms:sermon_add' %}" class="btn btn-outline-primary w-100 p-3">
+                            <i class="fas fa-plus-circle fa-2x d-block mb-2"></i>
+                            <strong>Ajouter un Sermon</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'cms:course_add' %}" class="btn btn-outline-success w-100 p-3">
+                            <i class="fas fa-plus-circle fa-2x d-block mb-2"></i>
+                            <strong>Ajouter un Cours</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'cms:news_add' %}" class="btn btn-outline-danger w-100 p-3">
+                            <i class="fas fa-plus-circle fa-2x d-block mb-2"></i>
+                            <strong>Nouvelle Actualité</strong>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'cms:media_upload' %}" class="btn btn-outline-warning w-100 p-3">
+                            <i class="fas fa-upload fa-2x d-block mb-2"></i>
+                            <strong>Upload Média</strong>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Content -->
+<div class="row mt-4">
+    <!-- Recent Sermons -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-microphone"></i> Sermons Récents</h5>
+                <a href="{% url 'cms:sermon_list' %}" class="btn btn-sm btn-outline-primary">Voir tout</a>
+            </div>
+            <div class="card-body">
+                {% if recent_sermons %}
+                    <div class="list-group list-group-flush">
+                        {% for sermon in recent_sermons %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ sermon.title }}</h6>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar"></i> {{ sermon.sermon_date|date:"d/m/Y" }}
+                                        <span class="ms-2"><i class="fas fa-user"></i> {{ sermon.imam }}</span>
+                                    </small>
+                                </div>
+                                <span class="badge bg-{{ sermon.is_published|yesno:'success,secondary' }}">
+                                    {{ sermon.is_published|yesno:"Publié,Brouillon" }}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Aucun sermon</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent News -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-newspaper"></i> Actualités Récentes</h5>
+                <a href="{% url 'cms:news_list' %}" class="btn btn-sm btn-outline-primary">Voir tout</a>
+            </div>
+            <div class="card-body">
+                {% if recent_news %}
+                    <div class="list-group list-group-flush">
+                        {% for article in recent_news %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ article.title }}</h6>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar"></i> {{ article.published_at|date:"d/m/Y" }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Aucune actualité</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'school/base_school.html' %}
+
+{% block title %}Liste des Notes{% endblock %}
+{% block page_title %}Gestion des Notes{% endblock %}
+{% block page_subtitle %}Notes et évaluations des élèves{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-clipboard-list"></i> Notes</h5>
+        <a href="{% url 'school:grade_add' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Ajouter une note
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Filtres -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-5">
+                <select name="classe" class="form-control">
+                    <option value="">Toutes les classes</option>
+                    {% for classe in classes %}
+                    <option value="{{ classe.id }}" {% if selected_classe == classe.id|stringformat:'s' %}selected{% endif %}>
+                        {{ classe.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <select name="exam" class="form-control">
+                    <option value="">Tous les examens</option>
+                    {% for exam in exams %}
+                    <option value="{{ exam.id }}" {% if selected_exam == exam.id|stringformat:'s' %}selected{% endif %}>
+                        {{ exam.name }} - {{ exam.subject.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Élève</th>
+                        <th>Classe</th>
+                        <th>Examen</th>
+                        <th>Matière</th>
+                        <th>Note</th>
+                        <th>Pourcentage</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for grade in grades %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'school:student_detail' grade.student.pk %}">
+                                {{ grade.student.get_full_name }}
+                            </a>
+                        </td>
+                        <td>{{ grade.exam.classe.name }}</td>
+                        <td>{{ grade.exam.name }}</td>
+                        <td>{{ grade.exam.subject.name }}</td>
+                        <td><strong>{{ grade.marks }} / {{ grade.exam.total_marks }}</strong></td>
+                        <td>
+                            {% with percentage=grade.percentage %}
+                            <span class="badge 
+                                {% if percentage >= 80 %}bg-success
+                                {% elif percentage >= 60 %}bg-primary
+                                {% elif percentage >= 40 %}bg-warning text-dark
+                                {% else %}bg-danger{% endif %}">
+                                {{ percentage|floatformat:1 }}%
+                            </span>
+                            {% endwith %}
+                        </td>
+                        <td>{{ grade.created_at|date:"d/m/Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Aucune note enregistrée</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

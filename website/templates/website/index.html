@@ -1,0 +1,854 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Oumm Souleymane - Kaolack | Pour l'Orphelinat, l'Éducation et l'Enseignement</title>
+    <meta name="description" content="Centre Oumm Souleymane à Kaolack - Mosquée, École, Orphelinat et Business islamique au service de la communauté">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<style>
+        /* Styles mosquée */
+        .mosque-image {
+            flex: 1;
+            max-width: 950px;
+            position: relative;
+        }
+
+        .mosque-image::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .mosque-image img {
+            width: 110%;
+            max-width: 750px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.15),
+                0 0 0 8px rgba(255,255,255,0.9),
+                0 0 0 12px rgba(212,175,55,0.3);
+            transition: all 0.4s ease;
+            display: block;
+            border: 3px solid white;
+        }
+
+        .mosque-image img:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .mosque-image::after {
+            content: '🕌 Mosquée Oumm Souleymane';
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #0d7377, #14b8a6);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 2;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-section">
+                    <img src="{% static 'images/logo.png' %}" alt="Logo Centre Oumm Souleymane" class="logo"> 
+                    <div class="logo-text">
+                        <h1>Centre Oumm Souleymane</h1>
+                        <p class="arabic-text">مركز أم سليمان</p>
+                    </div>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                    <li><a href="#mosquee" class="nav-link">Mosquée</a></li>
+                    <li><a href="#ecole" class="nav-link">École</a></li>
+                    <li><a href="#orphelinat" class="nav-link">Orphelinat</a></li>
+                    <li><a href="#business" class="nav-link">Business</a></li>
+                    <li><a href="#mediatheque" class="nav-link">Médiathèque</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="{% url 'website:donation_form' %}" class="btn-donate">Faire un Don</a></li>
+                </ul>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2 class="hero-title">Bienvenue au Centre Oumm Souleymane</h2>
+                <p class="hero-subtitle arabic-text">مرحبا بكم في مركز أم سليمان</p>
+                <p class="hero-description">
+                    Un centre islamique dédié à l'éducation religieuse, l'enseignement académique, 
+                    le soutien aux orphelins et le développement communautaire à Kaolack
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2023</span>
+                        <span class="stat-label">Année de création</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Pôles d'activité</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Bénéficiaires</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#mosquee" class="btn btn-primary">Découvrir</a>
+                    <a href="#contact" class="btn btn-secondary">Nous Contacter</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Prayer Times Widget -->
+    <section class="prayer-times-banner">
+        <div class="container">
+            <div class="prayer-times-grid" id="prayerTimesGrid">
+                <div class="prayer-time-item">
+                    <span class="prayer-name">Fajr</span>
+                    <span class="prayer-time" id="fajr">{{ prayer_times.fajr }}</span> 
+                </div>
+                <div class="prayer-time-item">
+                    <span class="prayer-name">Dhuhr</span>
+                    <span class="prayer-time" id="dhuhr">{{ prayer_times.dhuhr }}</span> 
+                </div>
+                <div class="prayer-time-item">
+                    <span class="prayer-name">Asr</span>
+                    <span class="prayer-time" id="asr">{{ prayer_times.asr }}</span> 
+                </div>
+                <div class="prayer-time-item">
+                    <span class="prayer-name">Maghrib</span>
+                    <span class="prayer-time" id="maghrib">{{ prayer_times.maghrib }}</span> 
+                </div>
+                <div class="prayer-time-item">
+                    <span class="prayer-name">Isha</span>
+                    <span class="prayer-time" id="isha">{{ prayer_times.isha }}</span> 
+                </div>
+                <div class="islamic-date">
+                    <span id="hijriDate">{{ prayer_times.hijri_date }}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Notre Mission</h2>
+                <div class="title-decoration"></div>
+            </div>
+            <div class="about-content">
+                <div class="mission-card">
+                    <div class="mission-icon">🕌</div>
+                    <h3>Spiritualité</h3>
+                    <p>Renforcer la foi et la pratique religieuse à travers l'enseignement du Coran et de la Sunna</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">📚</div>
+                    <h3>Éducation</h3>
+                    <p>Offrir une éducation de qualité alliant savoirs islamiques et connaissances académiques</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">❤️</div>
+                    <h3>Solidarité</h3>
+                    <p>Prendre en charge les orphelins et les accompagner vers un avenir meilleur</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">💼</div>
+                    <h3>Développement</h3>
+                    <p>Promouvoir l'entrepreneuriat éthique et le développement économique communautaire</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mosquée Section -->
+    <section id="mosquee" class="mosque-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">La Mosquée</h2>
+                <p class="section-subtitle">Un lieu de prière, d'apprentissage et de sérénité</p>
+                <div class="title-decoration"></div>
+            </div>
+            <div class="mosque-content">
+                <div class="mosque-info">
+                    <h3>Activités Religieuses</h3>
+                    <ul class="activities-list">
+                        <li>
+                            <span class="activity-icon">📿</span>
+                            <div>
+                                <strong>Prières quotidiennes</strong>
+                                <p>Les cinq prières en congrégation</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="activity-icon">🎙️</span>
+                            <div>
+                                <strong>Sermon du vendredi (Khutba)</strong>
+                                <p>Tous les vendredis à 13h45</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="activity-icon">📖</span>
+                            <div>
+                                <strong>Cours de Tafsir</strong>
+                                <p>Explication du Coran - Lundi apres Magreb </p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="activity-icon">✨</span>
+                            <div>
+                                <strong>Cours de Hadith</strong>
+                                <p>Étude de la Sunna - Samedi apres Magreb</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="activity-icon">🌙</span>
+                            <div>
+                                <strong>Cours de Fiqh</strong>
+                                <p>Jurisprudence islamique - Les lundis en alternance</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="activity-icon">📝</span>
+                            <div>
+                                <strong>Mémorisation du Coran</strong>
+                                <p>Programme Tahfiz - Tous les jours</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mosque-image">
+                    <img src="{% static 'images/mosquee.jpg' %}" alt="Mosquée du Centre" 
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display:none;">
+                        <div class="placeholder-icon">🕌</div>
+                        <p>Photo de la mosquée</p>
+                    </div>
+                    <div>
+                    <img src="{% static 'images/image.jpg' %}" alt="Mosquée du Centre" 
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display:none;">
+                        <div class="placeholder-icon">🕌</div>
+                        <p>Photo de la mosquée</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- École Section -->
+    <section id="ecole" class="school-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">L'École Oumm Souleymane</h2>
+                <p class="section-subtitle">Excellence académique et valeurs islamiques</p>
+                <div class="title-decoration"></div>
+            </div>
+            
+            <div class="school-overview">
+                <div class="school-stats">
+                    <div class="stat-box">
+                        <h3>50+</h3>
+                        <p>Élèves inscrits</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>10</h3>
+                        <p>Enseignants qualifiés</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>5</h3>
+                        <p>Classes actives</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>95%</h3>
+                        <p>Taux de réussite</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="school-levels">
+                <h3>Niveaux d'Enseignement</h3>
+                <div class="levels-grid">
+                    <div class="level-card">
+                        <div class="level-icon">🎒</div>
+                        <h4>Prescolaire</h4>
+                        <p>Petite à Grande Section</p>
+                        <ul>
+                            <li>Programme officiel sénégalais</li>
+                            <li>Éducation islamique intégrée</li>
+                            <li>Arabe et Français</li>
+                            <li>Activités d'éveil</li>
+                        </ul>
+                    </div>
+                    <div class="level-card">
+                        <div class="level-icon">📚</div>
+                        <h4>Primaire</h4>
+                        <p>CI à CE1</p>
+                        <ul>
+                            <li>Programme complet</li>
+                            <li>Sciences islamiques avancées</li>
+                            <li>Informatique et multimédia</li>
+                            <li>Activités d'éveil</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="admission-section">
+                <h3>Inscriptions 2025-2026</h3>
+                <div class="admission-info">
+                    <div class="admission-card">
+                        <h4>📅 Période d'inscription</h4>
+                        <p>Du 1er Juin au 31 Août 2025</p>
+                    </div>
+                    <div class="admission-card">
+                        <h4>📄 Dossier requis</h4>
+                        <ul>
+                            <li>Acte de naissance</li>
+                            <li>Certificat de scolarité</li>
+                            <li>Photos d'identité (4)</li>
+                            <li>Certificat médical</li>
+                        </ul>
+                    </div>
+                    <div class="admission-card">
+                        <h4>💰 Frais de scolarité</h4>
+                        <p>Prescolaire: 150,000 FCFA/an</p>
+                        <p>Primaire: 200,000 FCFA/an</p>
+                        <small>Possibilité de paiement échelonné</small>
+                    </div>
+                </div>
+                <div class="cta-admission">
+                    <a href="{% url 'website:admission_form' %}" class="btn btn-primary">Demander une Inscription</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orphelinat Section -->
+    <section id="orphelinat" class="orphanage-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">L'Orphelinat</h2>
+                <p class="section-subtitle">Protéger et éduquer les enfants dans le besoin</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="orphanage-intro">
+                <p class="intro-text">
+                    L'orphelinat du Centre Oumm Souleymane accueille les enfants orphelins et vulnérables, 
+                    leur offrant un foyer chaleureux, une éducation de qualité et un encadrement spirituel et moral.
+                </p>
+            </div>
+
+            <div class="orphanage-stats">
+                <div class="orphan-stat">
+                    <h3>50+</h3>
+                    <p>Enfants pris en charge</p>
+                </div>
+                <div class="orphan-stat">
+                    <h3>10</h3>
+                    <p>Éducateurs dévoués</p>
+                </div>
+                <div class="orphan-stat">
+                    <h3>100%</h3>
+                    <p>Scolarisés</p>
+                </div>
+            </div>
+
+            <div class="orphanage-services">
+                <h3>Ce que nous offrons</h3>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <span class="service-icon">🏠</span>
+                        <h4>Hébergement</h4>
+                        <p>Logement confortable et sécurisé</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🍽️</span>
+                        <h4>Alimentation</h4>
+                        <p>Repas équilibrés 3 fois par jour</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">📚</span>
+                        <h4>Éducation</h4>
+                        <p>Scolarité complète et fournitures</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🏥</span>
+                        <h4>Santé</h4>
+                        <p>Suivi médical régulier</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">👕</span>
+                        <h4>Habillement</h4>
+                        <p>Vêtements et chaussures</p>
+                    </div>
+                    <div class="service-item">
+                        <span class="service-icon">🎨</span>
+                        <h4>Loisirs</h4>
+                        <p>Activités sportives et culturelles</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-orphanage">
+                <div class="support-content">
+                    <h3>Comment Nous Soutenir ?</h3>
+                    <p>Votre générosité change des vies. Chaque contribution aide à offrir un avenir meilleur à ces enfants.</p>
+                    <div class="support-options">
+                        <div class="support-option">
+                            <h4>Parrainage mensuel</h4>
+                            <p>40,000 FCFA/mois</p>
+                            <span>Couvre les besoins d'un enfant</span>
+                        </div>
+                        <div class="support-option">
+                            <h4>Don ponctuel</h4>
+                            <p>Montant libre</p>
+                            <span>Chaque geste compte</span>
+                        </div>
+                        <div class="support-option">
+                            <h4>Don en nature</h4>
+                            <p>Vêtements, fournitures, etc.</p>
+                            <span>Contactez-nous</span>
+                        </div>
+                    </div>
+                    <a href="{% url 'website:donation_form' %}" class="btn btn-donate-large">
+                        💝 Faire un Don Maintenant
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Section -->
+    <section id="business" class="business-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Oumm Souleymane Business</h2>
+                <p class="section-subtitle">Entrepreneuriat éthique et développement durable</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="business-intro">
+                <p>
+                    Oumm Souleymane Business développe des activités commerciales halal et éthiques 
+                    pour financer les œuvres sociales du centre et promouvoir l'entrepreneuriat dans la communauté.
+                </p>
+            </div>
+
+            <div class="business-activities">
+                <div class="activity-card">
+                    <div class="activity-icon-large">🛒</div>
+                    <h3>Commerce Général</h3>
+                    <p>Vente de produits alimentaires, articles ménagers et fournitures diverses</p>
+                    <ul>
+                        <li>Produits halal certifiés</li>
+                        <li>Prix compétitifs</li>
+                        <li>Livraison possible</li>
+                    </ul>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon-large">📚</div>
+                    <h3>Librairie Islamique</h3>
+                    <p>Livres religieux, Corans, ouvrages éducatifs en arabe et français</p>
+                    <ul>
+                        <li>Large sélection</li>
+                        <li>Commandes spéciales</li>
+                        <li>Conseil personnalisé</li>
+                    </ul>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon-large">🎓</div>
+                    <h3>Services Éducatifs</h3>
+                    <p>Cours particuliers, formations et ateliers</p>
+                    <ul>
+                        <li>Soutien scolaire</li>
+                        <li>Cours d'arabe</li>
+                        <li>Formations professionnelles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="business-contact">
+                <p><strong>Intéressé par nos services ?</strong></p>
+                <a href="#contact" class="btn btn-secondary">Contactez-nous</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Médiathèque Section -->
+    <section id="mediatheque" class="media-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Médiathèque Islamique</h2>
+                <p class="section-subtitle">Sermons, cours et conférences</p>
+                <div class="title-decoration"></div>
+            </div>
+                            <!-- Sermons du Vendredi -->
+                <div class="media-category">
+                    <h3>🎙️ Sermons du Vendredi (Khutba)</h3>
+                    <div class="media-grid">
+                        {% if recent_sermons %}
+                            {% for sermon in recent_sermons %}
+                            <div class="media-card">
+                                <div class="media-thumbnail">
+                                    {% if sermon.thumbnail %}
+                                        <img src="{{ sermon.thumbnail.url }}" alt="{{ sermon.title }}">
+                                    {% endif %}
+                                    <span class="play-icon">▶</span>
+                                </div>
+                                <div class="media-info">
+                                    <h4>{{ sermon.title }}</h4>
+                                    <p class="media-date">{{ sermon.sermon_date|date:"d F Y" }}</p>
+                                    <p class="text-muted small">Par {{ sermon.imam }}</p>
+                                    <div class="media-actions">
+                                        {% if sermon.audio_file %}
+                                            <button class="btn-play" onclick="playAudio('{{ sermon.audio_file.url }}')">Écouter</button>
+                                            <a href="{{ sermon.audio_file.url }}" download class="btn-download">Télécharger</a>
+                                        {% elif sermon.youtube_url %}
+                                            <a href="{{ sermon.youtube_url }}" target="_blank" class="btn-play">Voir sur YouTube</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">Aucun sermon disponible pour le moment.</p>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'website:sermons' %}" class="btn-view-all">Voir tous les sermons →</a>
+                </div>
+
+            <!-- Cours Islamiques -->
+                        <!-- Cours Islamiques -->
+            <div class="media-category">
+                <h3>📖 Cours Islamiques</h3>
+                <div class="media-grid">
+                    {% if recent_courses %}
+                        {% for course in recent_courses %}
+                        <div class="media-card">
+                            <div class="media-thumbnail {% if course.video_file %}video{% endif %}">
+                                {% if course.thumbnail %}
+                                    <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" style="width:100%;height:100%;object-fit:cover;">
+                                {% endif %}
+                                <span class="play-icon">▶</span>
+                            </div>
+                            <div class="media-info">
+                                <h4>{{ course.title }}</h4>
+                                <p class="media-date">{{ course.get_type_display }} - {{ course.get_level_display }}</p>
+                                <p class="text-muted small">Par {{ course.teacher }}</p>
+                                <div class="media-actions">
+                                    {% if course.video_file %}
+                                        <button class="btn-play" onclick="playCourseVideo('{{ course.video_file.url }}', '{{ course.title }}')">Regarder</button>
+                                    {% elif course.audio_file %}
+                                        <button class="btn-play" onclick="playCourseAudio('{{ course.audio_file.url }}', '{{ course.title }}')">Écouter</button>
+                                    {% endif %}
+                                    {% if course.pdf_file %}
+                                        <a href="{{ course.pdf_file.url }}" download class="btn-download">Télécharger PDF</a>
+                                    {% elif course.audio_file %}
+                                        <a href="{{ course.audio_file.url }}" download class="btn-download">Télécharger</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">Aucun cours disponible pour le moment.</p>
+                    {% endif %}
+                </div>
+                <a href="{% url 'website:courses' %}" class="btn-view-all">Voir tous les cours →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actualités Section -->
+    <section class="news-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Actualités & Événements</h2>
+            <div class="title-decoration"></div>
+        </div>
+
+        <div class="news-grid">
+            {% if recent_news %}
+                {% for article in recent_news %}
+                <article class="news-card">
+                    <div class="news-image">
+                        {% if article.featured_image %}
+                            <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" style="width:100%;height:100%;object-fit:cover;">
+                        {% else %}
+                            <div class="image-placeholder">
+                                <span>📸</span>
+                            </div>
+                        {% endif %}
+                        {% if article.category %}
+                            <span class="news-category">{{ article.category.name }}</span>
+                        {% else %}
+                            <span class="news-category">Actualité</span>
+                        {% endif %}
+                    </div>
+                    <div class="news-content">
+                        <p class="news-date">{{ article.published_at|date:"d F Y" }}</p>
+                        <h3>{{ article.title }}</h3>
+                        <p>{{ article.excerpt|truncatewords:20 }}</p>
+                        <a href="{% url 'website:news_detail' article.slug %}" class="read-more">Lire la suite →</a>
+                    </div>
+                </article>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted text-center" style="grid-column: 1/-1;">Aucune actualité pour le moment.</p>
+            {% endif %}
+        </div>
+        
+        <!-- Bouton pour voir toutes les actualités -->
+        <div style="text-align:center; margin-top:2rem;">
+            <a href="{% url 'website:news' %}" class="btn-view-all">Voir toutes les actualités →</a>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contactez-Nous</h2>
+                <p class="section-subtitle">Nous sommes à votre écoute</p>
+                <div class="title-decoration"></div>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <h3>Adresse</h3>
+                        <p>Quartier Saara Diamaguene<br>Kaolack, Sénégal</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📞</div>
+                        <h3>Téléphone</h3>
+                        <p>+221 77 871 43 43<br>+221 33 941 22 13</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">✉️</div>
+                        <h3>Email</h3>
+                        <p>complexe_oum_souleyman@yahoo.com<br>info@oummsouleymane.com</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⏰</div>
+                        <h3>Horaires</h3>
+                        <p>Lun - Ven: 8h - 18h<br>Samedi: 8h - 14h<br>Dimanche: Fermé</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h3>Envoyez-nous un message</h3>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Votre nom complet" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" placeholder="Votre téléphone">
+                        </div>
+                        <div class="form-group">
+                            <select id="subject" required>
+                                <option value="">Sujet de votre message</option>
+                                <option value="inscription">Inscription à l'école</option>
+                                <option value="orphelinat">Information sur l'orphelinat</option>
+                                <option value="don">Faire un don</option>
+                                <option value="business">Services business</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder="Votre message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'images/logo.png' %}" alt="Logo Centre Oumm Souleymane">
+                        <h3>Centre Oumm Souleymane</h3>
+                        <p class="arabic-text">مركز أم سليمان</p>
+                    </div>
+                    <p class="footer-desc">
+                        Pour l'Orphelinat, l'Éducation et l'Enseignement<br>
+                        Créé en 2023 (1445 H) à Kaolack
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Liens Rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="#mosquee">La Mosquée</a></li>
+                        <li><a href="#ecole">L'École</a></li>
+                        <li><a href="#orphelinat">L'Orphelinat</a></li>
+                        <li><a href="#business">Business</a></li>
+                        <li><a href="#mediatheque">Médiathèque</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Inscriptions</a></li>
+                        <li><a href="#">Faire un don</a></li>
+                        <li><a href="#">Parrainer un enfant</a></li>
+                        <li><a href="#">Calendrier islamique</a></li>
+                        <li><a href="#">Horaires de prière</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">YouTube</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Centre Oumm Souleymane. Tous droits réservés.</p>
+                <p>Développé avec ❤️ pour la communauté de Kaolack</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+<script>
+function playAudio(audioUrl) {
+    // Créer un modal avec lecteur audio
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:9999;';
+    
+    const player = document.createElement('div');
+    player.style.cssText = 'background:white;padding:2rem;border-radius:15px;max-width:500px;width:90%;';
+    
+    player.innerHTML = `
+        <h3 style="margin-bottom:1rem;">Lecture Audio</h3>
+        <audio controls style="width:100%;margin-bottom:1rem;">
+            <source src="${audioUrl}" type="audio/mpeg">
+        </audio>
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="background:#dc3545;color:white;border:none;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;">Fermer</button>
+    `;
+    
+    modal.appendChild(player);
+    document.body.appendChild(modal);
+    
+    // Auto-play
+    modal.querySelector('audio').play();
+}
+</script>
+<script>
+function playCourseAudio(audioUrl, title) {
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:9999;';
+    
+    const player = document.createElement('div');
+    player.style.cssText = 'background:white;padding:2rem;border-radius:15px;max-width:500px;width:90%;';
+    
+    player.innerHTML = `
+        <h3 style="margin-bottom:1rem;color:#032c30;">📖 ${title}</h3>
+        <audio controls autoplay style="width:100%;margin-bottom:1rem;">
+            <source src="${audioUrl}" type="audio/mpeg">
+        </audio>
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="background:#28a745;color:white;border:none;padding:0.8rem;border-radius:8px;cursor:pointer;width:100%;font-weight:600;">
+            Fermer
+        </button>
+    `;
+    
+    modal.appendChild(player);
+    document.body.appendChild(modal);
+    
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.remove();
+        }
+    });
+}
+
+function playCourseVideo(videoUrl, title) {
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem;';
+    
+    const player = document.createElement('div');
+    player.style.cssText = 'background:white;padding:2rem;border-radius:15px;max-width:800px;width:100%;';
+    
+    player.innerHTML = `
+        <h3 style="margin-bottom:1rem;color:#032c30;">📖 ${title}</h3>
+        <video controls autoplay style="width:100%;margin-bottom:1rem;border-radius:8px;">
+            <source src="${videoUrl}" type="video/mp4">
+        </video>
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="background:#28a745;color:white;border:none;padding:0.8rem;border-radius:8px;cursor:pointer;width:100%;font-weight:600;">
+            Fermer
+        </button>
+    `;
+    
+    modal.appendChild(player);
+    document.body.appendChild(modal);
+    
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.remove();
+        }
+    });
+}
+</script>
+</html>

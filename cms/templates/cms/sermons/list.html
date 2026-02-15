@@ -1,0 +1,91 @@
+{% extends 'cms/base_cms.html' %}
+
+{% block title %}Sermons{% endblock %}
+{% block page_title %}Gestion des Sermons{% endblock %}
+{% block page_subtitle %}Liste de tous les sermons{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-microphone"></i> Sermons</h5>
+        <a href="{% url 'cms:sermon_add' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Ajouter un sermon
+        </a>
+    </div>
+    <div class="card-body">
+        <!-- Search & Filters -->
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-6">
+                <input type="text" name="search" class="form-control" 
+                       placeholder="Rechercher un sermon..." value="{{ search }}">
+            </div>
+            <div class="col-md-4">
+                <select name="type" class="form-control">
+                    <option value="">Tous les types</option>
+                    <option value="friday" {% if sermon_type == 'friday' %}selected{% endif %}>Sermon du vendredi</option>
+                    <option value="taraweeh" {% if sermon_type == 'taraweeh' %}selected{% endif %}>Taraweeh</option>
+                    <option value="eid" {% if sermon_type == 'eid' %}selected{% endif %}>Sermon de l'Aïd</option>
+                    <option value="special" {% if sermon_type == 'special' %}selected{% endif %}>Sermon spécial</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Filtrer
+                </button>
+            </div>
+        </form>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Type</th>
+                        <th>Imam</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sermon in sermons %}
+                    <tr>
+                        <td>
+                            <strong>{{ sermon.title }}</strong>
+                            {% if sermon.has_media %}
+                            <br><small class="text-muted">
+                                {% if sermon.audio_file %}<i class="fas fa-volume-up"></i>{% endif %}
+                                {% if sermon.video_file %}<i class="fas fa-video"></i>{% endif %}
+                                {% if sermon.youtube_url %}<i class="fab fa-youtube"></i>{% endif %}
+                            </small>
+                            {% endif %}
+                        </td>
+                        <td>{{ sermon.get_type_display }}</td>
+                        <td>{{ sermon.imam }}</td>
+                        <td>{{ sermon.sermon_date|date:"d/m/Y" }}</td>
+                        <td>
+                            <span class="badge bg-{{ sermon.is_published|yesno:'success,secondary' }}">
+                                {{ sermon.is_published|yesno:"Publié,Brouillon" }}
+                            </span>
+                        </td>
+                        <td class="table-actions">
+                            <a href="{% url 'cms:sermon_edit' sermon.pk %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'cms:sermon_delete' sermon.pk %}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucun sermon trouvé</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
