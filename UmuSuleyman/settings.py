@@ -25,7 +25,13 @@ SECRET_KEY = 'django-insecure-)w*pcni3^^4b(mg=2png&i&ob)+s3$#xo8$4zo-xkp@(mpvh%6
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'oum-souleymane.com',
+    'www.oum-souleymane.com',
+    'webapp-2953282.pythonanywhere.com',
+    'localhost',
+    '127.0.0.1'
+]
 
 
 # Application definition
@@ -66,6 +72,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'website.context_processors.islamic_content',
             ],
         },
     },

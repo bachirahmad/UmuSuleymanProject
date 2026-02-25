@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Centre Oumm Souleymane - Kaolack | Pour l'Orphelinat, l'Éducation et l'Enseignement</title>
-    <meta name="description" content="Centre Oumm Souleymane à Kaolack - Mosquée, École, Orphelinat et Business islamique au service de la communauté">
+    <title>Complexe Oumm Souleymane - Kaolack | Pour l'Orphelinat, l'Éducation et l'Enseignement</title>
+    <meta name="description" content="Complexe Oumm Souleymane à Kaolack - Mosquée, École, Orphelinat et Business islamique au service de la communauté">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -75,9 +75,9 @@
         <nav class="navbar">
             <div class="nav-container">
                 <div class="logo-section">
-                    <img src="{% static 'images/logo.png' %}" alt="Logo Centre Oumm Souleymane" class="logo"> 
+                    <img src="{% static 'images/logo.jpeg' %}" alt="Logo Centre Oumm Souleymane" class="logo"> 
                     <div class="logo-text">
-                        <h1>Centre Oumm Souleymane</h1>
+                        <h1>Complexe Oumm Souleymane</h1>
                         <p class="arabic-text">مركز أم سليمان</p>
                     </div>
                 </div>
@@ -107,10 +107,10 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <div class="hero-text">
-                <h2 class="hero-title">Bienvenue au Centre Oumm Souleymane</h2>
+                <h2 class="hero-title">Bienvenue au Complexe Oumm Souleymane</h2>
                 <p class="hero-subtitle arabic-text">مرحبا بكم في مركز أم سليمان</p>
                 <p class="hero-description">
-                    Un centre islamique dédié à l'éducation religieuse, l'enseignement académique, 
+                    Un Complexe islamique dédié à l'éducation religieuse, l'enseignement académique, 
                     le soutien aux orphelins et le développement communautaire à Kaolack
                 </p>
                 <div class="hero-stats">
@@ -200,7 +200,7 @@
             </div>
         </div>
     </section>
-
+    
     <!-- Mosquée Section -->
     <section id="mosquee" class="mosque-section">
         <div class="container">
@@ -377,7 +377,7 @@
 
             <div class="orphanage-intro">
                 <p class="intro-text">
-                    L'orphelinat du Centre Oumm Souleymane accueille les enfants orphelins et vulnérables, 
+                    L'orphelinat du Complexe Oumm Souleymane accueille les enfants orphelins et vulnérables, 
                     leur offrant un foyer chaleureux, une éducation de qualité et un encadrement spirituel et moral.
                 </p>
             </div>
@@ -474,7 +474,7 @@
             <div class="business-intro">
                 <p>
                     Oumm Souleymane Business développe des activités commerciales halal et éthiques 
-                    pour financer les œuvres sociales du centre et promouvoir l'entrepreneuriat dans la communauté.
+                    pour financer les œuvres sociales du complexe et promouvoir l'entrepreneuriat dans la communauté.
                 </p>
             </div>
 
@@ -513,7 +513,7 @@
 
             <div class="business-contact">
                 <p><strong>Intéressé par nos services ?</strong></p>
-                <a href="#contact" class="btn btn-secondary">Contactez-nous</a>
+                <a href="#contact" class="btn btn-primary">Contactez-nous</a>
             </div>
         </div>
     </section>
@@ -562,7 +562,7 @@
                 </div>
 
             <!-- Cours Islamiques -->
-                        <!-- Cours Islamiques -->
+                       
             <div class="media-category">
                 <h3>📖 Cours Islamiques</h3>
                 <div class="media-grid">
@@ -720,8 +720,8 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="{% static 'images/logo.png' %}" alt="Logo Centre Oumm Souleymane">
-                        <h3>Centre Oumm Souleymane</h3>
+                        <img src="{% static 'images/logo.jpeg' %}" alt="Logo Centre Oumm Souleymane">
+                        <h3>Complexe Oumm Souleymane</h3>
                         <p class="arabic-text">مركز أم سليمان</p>
                     </div>
                     <p class="footer-desc">
@@ -744,18 +744,18 @@
                 <div class="footer-section">
                     <h4>Services</h4>
                     <ul class="footer-links">
-                        <li><a href="#">Inscriptions</a></li>
-                        <li><a href="#">Faire un don</a></li>
-                        <li><a href="#">Parrainer un enfant</a></li>
-                        <li><a href="#">Calendrier islamique</a></li>
-                        <li><a href="#">Horaires de prière</a></li>
+                        <li><a href="{% url 'website:admission_form' %}">Inscriptions</a></li>
+                        <li><a href="{% url 'website:donation_form' %}">Faire un don</a></li>
+                        <li><a href="{% url 'website:donation_form' %}">Parrainer un enfant</a></li>
+                        <li><a href="#mosquee">Calendrier islamique</a></li>
+                        <li><a href="#mosquee">Horaires de prière</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-section">
                     <h4>Suivez-nous</h4>
                     <div class="social-links">
-                        <a href="#" class="social-link">Facebook</a>
+                        <a href="https://www.facebook.com/share/18H5RpAZCP/" class="social-link">Facebook</a>
                         <a href="#" class="social-link">YouTube</a>
                         <a href="#" class="social-link">Instagram</a>
                         <a href="#" class="social-link">WhatsApp</a>
@@ -764,13 +764,231 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2025 Centre Oumm Souleymane. Tous droits réservés.</p>
-                <p>Développé avec ❤️ pour la communauté de Kaolack</p>
+                <p>&copy; 2025 Complexe Oumm Souleymane. Tous droits réservés.</p>
+                <p>Développé pour la communauté de Kaolack</p>
             </div>
         </div>
     </footer>
 
     <script src="{% static 'js/script.js' %}"></script>
+    <!-- Dou'a Widget Flottant -->
+<div class="dua-widget" id="duaWidget">
+    <div class="dua-toggle" onclick="toggleDuaWidget()">
+        <span class="dua-icon">🤲</span>
+        <span class="dua-text">Dou'a</span>
+    </div>
+    
+    <div class="dua-content" id="duaContent">
+        <div class="dua-header">
+            <h4>Dou'a du Jour</h4>
+            <button class="dua-close" onclick="toggleDuaWidget()">×</button>
+        </div>
+        
+        <div class="dua-body">
+            <div class="dua-occasion">
+                <span class="occasion-label">📌 {{ daily_dua.occasion }}</span>
+            </div>
+            
+            <div class="dua-arabic">
+                {{ daily_dua.arabic }}
+            </div>
+            
+            <div class="dua-transliteration">
+                <strong>Translitération :</strong><br>
+                {{ daily_dua.transliteration }}
+            </div>
+            
+            <div class="dua-translation">
+                <strong>Traduction :</strong><br>
+                {{ daily_dua.translation }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.dua-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.dua-toggle {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(40,167,69,0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+    animation: bounce 2s infinite;
+}
+
+.dua-toggle:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(40,167,69,0.6);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.dua-icon {
+    font-size: 1.5rem;
+}
+
+.dua-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.dua-content {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    display: none;
+    animation: slideUp 0.3s ease;
+}
+
+.dua-content.active {
+    display: block;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dua-header {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dua-header h4 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.dua-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.dua-close:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+}
+
+.dua-body {
+    padding: 1.5rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.dua-occasion {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.occasion-label {
+    background: #f0f9ff;
+    color: #0369a1;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.dua-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    line-height: 2.2;
+    text-align: center;
+    direction: rtl;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border-right: 3px solid #28a745;
+}
+
+.dua-transliteration {
+    background: #fff3cd;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.dua-translation {
+    background: #d1ecf1;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .dua-content {
+        width: 90vw;
+        right: 5vw;
+    }
+    
+    .dua-widget {
+        right: 10px;
+        bottom: 10px;
+    }
+}
+</style>
+
+<script>
+function toggleDuaWidget() {
+    const content = document.getElementById('duaContent');
+    content.classList.toggle('active');
+}
+
+// Fermer le widget si on clique en dehors
+document.addEventListener('click', function(event) {
+    const widget = document.getElementById('duaWidget');
+    const content = document.getElementById('duaContent');
+    
+    if (!widget.contains(event.target) && content.classList.contains('active')) {
+        content.classList.remove('active');
+    }
+});
+</script>
 </body>
 <script>
 function playAudio(audioUrl) {
