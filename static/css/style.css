@@ -1688,3 +1688,121 @@ section {
         font-size: 1.7rem;
     }
 }
+/* Section Google Maps */
+.map-section {
+    margin: 4rem 0;
+    background: white;
+    border-radius: 25px;
+    padding: 3rem;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    border: 3px solid #f0f0f0;
+}
+
+.map-section h3 {
+    color: #0d7377;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.map-description {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(13,115,119,0.2);
+    margin-bottom: 2rem;
+}
+
+.map-container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(135deg, #0d7377, #14b8a6, #d4af37);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 500px;
+    display: block;
+    border-radius: 18px;
+}
+
+.map-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-directions,
+.btn-view-larger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-directions {
+    background: linear-gradient(135deg, #0d7377, #14b8a6);
+    color: white;
+}
+
+.btn-directions:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(13,115,119,0.3);
+    color: white;
+}
+
+.btn-view-larger {
+    background: white;
+    color: #0d7377;
+    border: 2px solid #0d7377;
+}
+
+.btn-view-larger:hover {
+    background: #0d7377;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(13,115,119,0.3);
+}
+
+@media (max-width: 768px) {
+    .map-section {
+        padding: 2rem 1.5rem;
+    }
+    
+    .map-container iframe {
+        height: 350px;
+    }
+    
+    .map-actions {
+        flex-direction: column;
+    }
+    
+    .btn-directions,
+    .btn-view-larger {
+        width: 100%;
+        justify-content: center;
+    }
+}
